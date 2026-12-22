@@ -1,17 +1,20 @@
 import { useMutation } from '@tanstack/react-query';
-import { aplicarLance } from '@/services/realtime/aplicar-evento';
+import { queryClient } from '@/lib/query-client';
 import { useAuthStore } from '@/store/auth-store';
+import { useLiveStore } from '@/store/live-store';
+import { auctionKeys } from './api-auctions.queries';
 import { darLance } from './api-auctions.requests';
+import type { PlaceBidRequest } from './api-auctions.types';
 
-// O lance entra no cache na hora; o SignalR o repete depois e `aplicarLance` ignora a repetição.
 export const useDarLanceMutation = (auctionId: string) =>
   useMutation({
     mutationKey: ['dar-lance', auctionId],
-    mutationFn: (amount: number) => darLance(auctionId, amount),
-    onSuccess: (r) => {
-      const { session, setCredits } = useAuthStore.getState();
-      setCredits(r.availableCredits);
-      if (session)
-        aplicarLance({ auctionId, bidId: r.bidId, amount: r.amount, leaderParticipantId: session.participantId, leaderDisplayName: session.displayName, placedAt: r.placedAt, endsAt: r.endsAt });
+    mutationFn: (lance: PlaceBidRequest) => darLance(auctionId, lance),
+    onSuccess: (r, lance) => {
+      useAuthStore.getState().setCredits(r.availableCredits);
+      // Um teto rival pode cobrir o lance na hora: o POST já diz isso, e o resto do estado (lances do sistema incluídos) vem da releitura.
+      if (!r.isLeader) useLiveStore.getState().foiSuperado(auctionId, lance.maxAmount ?? lance.amount, r.currentAmount);
+      void queryClient.invalidateQueries({ queryKey: auctionKeys.detalhe(auctionId) });
+      void queryClient.invalidateQueries({ queryKey: auctionKeys.lances(auctionId) });
     },
   });

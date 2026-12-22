@@ -1,9 +1,16 @@
 export type AuctionStatus = 'Open' | 'Closed';
+/** `Sold` é encerrado com vencedor: só existe como filtro da lista. */
+export type AuctionFilter = AuctionStatus | 'Sold';
+
+export type AuctionCategory = 'Music' | 'Photography' | 'Timepieces' | 'Maps' | 'Furniture' | 'Electronics' | 'Collectibles' | 'Science' | 'Other';
+export type ItemCondition = 'Excellent' | 'Good' | 'Worn' | 'Restored';
 
 export type AuctionSummary = {
   id: string;
   title: string;
   description: string | null;
+  category: AuctionCategory;
+  condition: ItemCondition;
   startingPrice: number;
   minIncrement: number;
   currentBidAmount: number | null;
@@ -22,7 +29,7 @@ export type PagedResponse<T> = {
   pagination: { currentPage: number; pageSize: number; totalPages: number; totalCount: number };
 };
 
-export type SearchAuctionsParams = { text?: string; status?: AuctionStatus; page?: number; pageSize?: number };
+export type SearchAuctionsParams = { text?: string; status?: AuctionFilter; page?: number; pageSize?: number };
 
 export type AuctionDetail = AuctionSummary & {
   creatorDisplayName: string;
@@ -31,6 +38,11 @@ export type AuctionDetail = AuctionSummary & {
   closedAt: string | null;
 };
 
-export type BidItem = { id: string; amount: number; participantId: string; displayName: string; placedAt: string };
+export type BidItem = { id: string; amount: number; participantId: string; displayName: string; placedAt: string; isAuto: boolean };
 
-export type PlaceBidResponse = { bidId: string; auctionId: string; amount: number; placedAt: string; endsAt: string; availableCredits: number };
+export type PlaceBidRequest = { amount: number; maxAmount?: number };
+
+/** `amount` é o que o participante deu; `currentAmount` é o valor do leilão agora, que um teto rival pode ter levado além disso. */
+export type PlaceBidResponse = {
+  bidId: string; auctionId: string; amount: number; placedAt: string; endsAt: string; availableCredits: number; currentAmount: number; isLeader: boolean;
+};

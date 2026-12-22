@@ -17,4 +17,16 @@ describe('schemaDoLance', () => {
     expect(ok(lider, '140').success).toBe(true);
     expect(ok(lider, '160').success).toBe(false);
   });
+
+  describe('lance automático', () => {
+    const com = (amount: string, maxAmount: string) => s.safeParse({ amount, maxAmount });
+
+    it('converte o teto para número', () => expect(com('100', '300').data).toEqual({ amount: 100, maxAmount: 300 }));
+    it('recusa teto menor que o lance', () => expect(com('150', '140').success).toBe(false));
+    it('o saldo tem de cobrir o teto, não só o lance', () => {
+      expect(com('100', '500').success).toBe(true);
+      expect(com('100', '501').success).toBe(false);
+    });
+    it('teto vazio é lance simples', () => expect(com('100', '').data).toEqual({ amount: 100 }));
+  });
 });

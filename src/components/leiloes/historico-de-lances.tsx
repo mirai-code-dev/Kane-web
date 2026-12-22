@@ -10,13 +10,14 @@ export function HistoricoDeLances({ lances, meuId }: HistoricoDeLancesProps) {
   if (lances.length === 0) return <p className="text-sm text-fg-muted">Nenhum lance ainda. O primeiro define o ritmo.</p>;
 
   return (
-    <ol aria-label="Lances, do mais recente ao mais antigo" className="flex flex-col divide-y divide-border">
+    <ol aria-label="Lances, do mais recente ao mais antigo" className="flex min-h-0 max-h-96 flex-col divide-y divide-border overflow-y-auto pr-2 lg:max-h-none">
       {lances.map((l, i) => (
         <li key={l.id} className="flex items-baseline justify-between gap-3 py-2.5 motion-safe:animate-[fade-rota_250ms_ease-out_backwards]">
           <div className="min-w-0">
             <p className="truncate text-sm">
               {l.displayName}
               {l.participantId === meuId ? <span className="ml-2 text-fg-muted">(você)</span> : null}
+              {l.isAuto ? <span className="ml-2 text-xs text-fg-muted">automático</span> : null}
             </p>
             <p className="tabular text-xs text-fg-muted">{formatHora(l.placedAt)}</p>
           </div>

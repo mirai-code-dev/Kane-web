@@ -1,7 +1,7 @@
 import { HubConnection, HubConnectionBuilder, HubConnectionState, LogLevel } from '@microsoft/signalr';
 import { queryClient } from '@/lib/query-client';
 import { useAuthStore } from '@/store/auth-store';
-import { aplicarEncerrado, aplicarLance, aplicarSuperado } from './aplicar-evento';
+import { aplicarEncerrado, aplicarLance, aplicarObservando, aplicarSuperado } from './aplicar-evento';
 
 // Uma conexão para o app todo: `Outbid` vai ao usuário, não ao grupo, e o saldo precisa estar certo fora da tela do leilão.
 let conexao: HubConnection | undefined;
@@ -16,9 +16,10 @@ function criar() {
   c.on('BidPlaced', aplicarLance);
   c.on('Outbid', aplicarSuperado);
   c.on('AuctionClosed', aplicarEncerrado);
+  c.on('Watchers', aplicarObservando);
   // Depois de uma queda, eventos se perderam: reentra nas salas e busca o estado de novo.
   c.onreconnected(async () => {
-    await Promise.all([...salas].map((id) => c.invoke('JoinAuction', id)));
+    await Promise.all([...salas].map(async (id) => aplicarObservando(id, await c.invoke<number>('JoinAuction', id))));
     void queryClient.invalidateQueries();
   });
   return c;
@@ -32,7 +33,7 @@ async function garantir() {
 
 export async function entrarNaSala(auctionId: string) {
   salas.add(auctionId);
-  await (await garantir()).invoke('JoinAuction', auctionId);
+  aplicarObservando(auctionId, await (await garantir()).invoke<number>('JoinAuction', auctionId));
 }
 
 export async function sairDaSala(auctionId: string) {
