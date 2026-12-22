@@ -13,6 +13,15 @@ const titulo: Record<Tom, string> = { ok: 'text-ok', warn: 'text-warn', error: '
 
 type Aviso = { tom: Tom; titulo: string; texto: string };
 
+/** Empate de teto: quem chegou primeiro mantém a liderança, então o preço fica igual ao seu lance. */
+function textoDoSuperado(s: { seuLance: number; novoLance: number }, lider: string | null | undefined) {
+  const quem = lider ?? 'Outro participante';
+  const motivo = s.novoLance <= s.seuLance
+    ? `${quem} já tinha um teto igual ao seu, e vale quem chegou primeiro.`
+    : `${quem} cobriu e está em ${formatCreditos(s.novoLance)}.`;
+  return `Seu lance de ${formatCreditos(s.seuLance)} não bastou: ${motivo} A reserva voltou ao seu saldo.`;
+}
+
 export function AvisosDoLeilao({ leilao, meuId }: AvisosDoLeilaoProps) {
   const agora = useAgora();
   const prorrogacao = useLiveStore((s) => s.prorrogacao[leilao.id]);
@@ -27,8 +36,7 @@ export function AvisosDoLeilao({ leilao, meuId }: AvisosDoLeilaoProps) {
     else avisos.push({ tom: 'neutro', titulo: 'Encerrado.', texto: 'Ninguém deu lance.' });
   } else {
     if (lidero) avisos.push({ tom: 'ok', titulo: 'Você lidera.', texto: `${atual} estão reservados do seu saldo.` });
-    else if (superado)
-      avisos.push({ tom: 'error', titulo: 'Você foi superado.', texto: `Seu lance de ${formatCreditos(superado.seuLance)} perdeu para ${formatCreditos(superado.novoLance)}. A reserva voltou ao seu saldo.` });
+    else if (superado) avisos.push({ tom: 'error', titulo: 'Você foi superado.', texto: textoDoSuperado(superado, leilao.leaderDisplayName) });
     if (leilao.creatorParticipantId === meuId) avisos.push({ tom: 'neutro', titulo: 'Leilão seu.', texto: 'O criador não pode dar lance no próprio leilão.' });
     if (prorrogacao && agora - prorrogacao.em < DURACAO_DO_AVISO_MS)
       avisos.push({
