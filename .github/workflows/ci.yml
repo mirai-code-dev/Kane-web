@@ -1,0 +1,23 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: kane-web }
+      # O @mirai-code-dev/ui é privado: UI_REPO_TOKEN é um token fine-grained com leitura de conteúdo só no mirai-code-ui.
+      - uses: actions/checkout@v4
+        with:
+          repository: mirai-code-dev/mirai-code-ui
+          token: ${{ secrets.UI_REPO_TOKEN }}
+          path: mirai-code-ui
+      - uses: oven-sh/setup-bun@v2
+      - name: Construir e ligar o ui
+        working-directory: mirai-code-ui
+        run: bun install --frozen-lockfile && bun run build && bun link
+      - working-directory: kane-web
+        run: bun install --frozen-lockfile && bun run typecheck && bun run lint && bun run test && bun run build
