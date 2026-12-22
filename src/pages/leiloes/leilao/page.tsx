@@ -3,13 +3,16 @@ import { ErrorAlert } from '@/components/alerts/error-alert';
 import { AvisosDoLeilao } from '@/components/leiloes/avisos-do-leilao';
 import { Contagem } from '@/components/leiloes/contagem';
 import { FormularioDeLance } from '@/components/leiloes/formulario-de-lance';
+import { IlustracaoCategoria } from '@/components/leiloes/ilustracao-categoria';
 import { HistoricoDeLances } from '@/components/leiloes/historico-de-lances';
 import { FadeEntrada } from '@/components/primitives/fade-entrada';
 import { LancesSkeleton, LeilaoSkeleton } from '@/components/skeletons/leilao-skeleton';
 import { useSalaDoLeilao } from '@/hooks/ui/use-sala-do-leilao';
 import { useLancesQuery, useLeilaoQuery } from '@/services/api/auctions';
 import { useAuthStore } from '@/store/auth-store';
+import { useLiveStore } from '@/store/live-store';
 import { formatCreditos } from '@/utils/format';
+import { ROTULO_CATEGORIA, ROTULO_CONDICAO } from '@/utils/item';
 
 export default function LeilaoPage() {
   const { id = '' } = useParams();
@@ -17,6 +20,7 @@ export default function LeilaoPage() {
   const meuId = useAuthStore((s) => s.session?.participantId);
   const leilao = useLeilaoQuery(id);
   const lances = useLancesQuery(id);
+  const observam = useLiveStore((s) => s.quantosObservam[id]);
 
   if (leilao.isError) {
     return (
@@ -39,10 +43,24 @@ export default function LeilaoPage() {
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="flex min-w-0 flex-col gap-6">
-          <header className="flex flex-col gap-2">
-            <h1 className="text-4xl font-semibold leading-tight [overflow-wrap:break-word]">{a.title}</h1>
-            <p className="text-sm text-fg-muted">Aberto por {a.creatorDisplayName}</p>
-            {a.description ? <p className="max-w-prose text-fg-muted">{a.description}</p> : null}
+          <header className="flex gap-5">
+            <div className="hidden size-28 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-fg-muted sm:flex">
+              <IlustracaoCategoria categoria={a.category} className="size-16" />
+            </div>
+            <div className="flex min-w-0 flex-col gap-2">
+              <h1 className="text-4xl font-semibold leading-tight [overflow-wrap:break-word]">{a.title}</h1>
+              <p className="text-sm text-fg-muted">
+                Aberto por {a.creatorDisplayName}
+                {observam !== undefined && observam > 0 ? ` · ${observam} ${observam === 1 ? 'pessoa vendo' : 'pessoas vendo'} agora` : ''}
+              </p>
+              {a.description ? <p className="max-w-prose text-fg-muted">{a.description}</p> : null}
+              <dl className="mt-1 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                <Campo rotulo="Categoria" valor={ROTULO_CATEGORIA[a.category]} />
+                <Campo rotulo="Condição" valor={ROTULO_CONDICAO[a.condition]} />
+                <Campo rotulo="Lance inicial" valor={formatCreditos(a.startingPrice)} />
+                <Campo rotulo="Incremento mínimo" valor={formatCreditos(a.minIncrement)} />
+              </dl>
+            </div>
           </header>
 
           <section aria-label="Lance e tempo" className="flex flex-col gap-6 rounded-lg border border-border bg-surface p-6">
@@ -85,7 +103,7 @@ export default function LeilaoPage() {
           </section>
         </div>
 
-        <aside aria-labelledby="historico" className="flex min-w-0 flex-col gap-3">
+        <aside aria-labelledby="historico" className="flex min-w-0 flex-col gap-3 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)]">
           <h2 id="historico" className="flex items-baseline justify-between text-lg font-semibold">
             Lances <span className="tabular text-sm font-normal text-fg-muted">{a.bidCount}</span>
           </h2>
@@ -94,5 +112,14 @@ export default function LeilaoPage() {
         </aside>
       </div>
     </FadeEntrada>
+  );
+}
+
+function Campo({ rotulo, valor }: { rotulo: string; valor: string }) {
+  return (
+    <div className="flex flex-col">
+      <dt className="text-xs text-fg-muted">{rotulo}</dt>
+      <dd className="tabular font-medium">{valor}</dd>
+    </div>
   );
 }

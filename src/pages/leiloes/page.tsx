@@ -5,20 +5,30 @@ import { Button } from '@/components/primitives/button';
 import { FadeEntrada } from '@/components/primitives/fade-entrada';
 import { CartoesSkeleton } from '@/components/skeletons/cartoes-skeleton';
 import { CartaoDeLeilao } from '@/pages/leiloes/cartao-de-leilao';
-import { useBuscarLeiloesQuery, type AuctionStatus } from '@/services/api/auctions';
+import { useBuscarLeiloesQuery, type AuctionFilter } from '@/services/api/auctions';
 
-const STATUS: { valor: AuctionStatus; rotulo: string }[] = [
+const STATUS: { valor: AuctionFilter; rotulo: string }[] = [
   { valor: 'Open', rotulo: 'Abertos' },
   { valor: 'Closed', rotulo: 'Encerrados' },
+  { valor: 'Sold', rotulo: 'Arrematados' },
 ];
+
+const VALORES = STATUS.map((s) => s.valor);
+
+const VAZIO: Record<AuctionFilter, { titulo: string; dica: string }> = {
+  Open: { titulo: 'Nenhum leilão aberto agora.', dica: 'Os bots abrem novos a cada poucos segundos. Volte em instantes.' },
+  Closed: { titulo: 'Nenhum leilão encerrado ainda.', dica: 'Os leilões que terminam aparecem aqui por um dia.' },
+  Sold: { titulo: 'Nenhum leilão arrematado ainda.', dica: 'Aparecem aqui os que terminaram com um vencedor, por um dia.' },
+};
 
 export default function LeiloesPage() {
   const [params, setParams] = useSearchParams();
-  const status: AuctionStatus = params.get('status') === 'Closed' ? 'Closed' : 'Open';
+  const pedido = params.get('status');
+  const status = VALORES.find((v) => v === pedido) ?? 'Open';
   const page = Math.max(1, Number(params.get('page')) || 1);
   const leiloes = useBuscarLeiloesQuery({ status, page, pageSize: 12 });
 
-  const trocarStatus = (s: AuctionStatus) => setParams(s === 'Open' ? {} : { status: s }, { replace: true });
+  const trocarStatus = (s: AuctionFilter) => setParams(s === 'Open' ? {} : { status: s }, { replace: true });
   const irPara = (p: number) => setParams({ ...(status === 'Open' ? {} : { status }), ...(p > 1 ? { page: String(p) } : {}) });
 
   return (
@@ -40,8 +50,8 @@ export default function LeiloesPage() {
       {leiloes.data ? (
         <FadeEntrada key={`${status}/${page}`} className="flex flex-col gap-6">
           {leiloes.data.data.length === 0 ? (
-            <EstadoVazio titulo={status === 'Open' ? 'Nenhum leilão aberto agora.' : 'Nenhum leilão encerrado ainda.'}>
-              {status === 'Open' ? 'Os bots abrem novos a cada poucos segundos. Volte em instantes.' : 'Os leilões que terminam aparecem aqui por um dia.'}
+            <EstadoVazio titulo={VAZIO[status].titulo}>
+              {VAZIO[status].dica}
             </EstadoVazio>
           ) : (
             <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-4">

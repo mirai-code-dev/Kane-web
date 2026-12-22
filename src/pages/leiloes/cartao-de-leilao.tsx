@@ -1,8 +1,10 @@
 import { Link } from 'react-router';
+import { IlustracaoCategoria } from '@/components/leiloes/ilustracao-categoria';
 import { useAgora } from '@/hooks/ui/use-agora';
 import type { AuctionSummary } from '@/services/api/auctions';
 import { useAuthStore } from '@/store/auth-store';
 import { formatCreditos, formatRestante } from '@/utils/format';
+import { ROTULO_CATEGORIA, ROTULO_CONDICAO } from '@/utils/item';
 import { tomDoTempo } from '@/utils/tempo';
 
 export type CartaoDeLeilaoProps = { leilao: AuctionSummary };
@@ -15,19 +17,27 @@ export function CartaoDeLeilao({ leilao }: CartaoDeLeilaoProps) {
   const papel = leilao.creatorParticipantId === meuId ? 'Leilão seu' : leilao.leaderParticipantId === meuId ? 'Você lidera' : null;
 
   return (
-    <article className="relative flex h-full min-h-36 flex-col justify-between gap-4 rounded-lg border border-border bg-surface p-4 motion-safe:transition-[background-color,border-color] hover:border-primary hover:bg-surface-raised">
-      <h2 className="line-clamp-2 text-lg font-semibold leading-snug">
-        {/* o link cobre o cartão inteiro (after:absolute), mas o texto lido é só o título */}
-        <Link to={`/leiloes/${leilao.id}`} className="after:absolute after:inset-0">{leilao.title}</Link>
-      </h2>
-      <div className="flex items-end justify-between gap-3">
-        <div className="flex flex-col">
-          <span className="text-xs text-fg-muted">{leilao.currentBidAmount === null ? 'Lance inicial' : 'Lance atual'}</span>
-          <span className="tabular text-3xl font-semibold leading-none">{formatCreditos(leilao.currentBidAmount ?? leilao.startingPrice)}</span>
+    <article className="relative flex h-full flex-col overflow-hidden rounded-lg border border-border bg-surface motion-safe:transition-[background-color,border-color] hover:border-primary hover:bg-surface-raised">
+      <div className="flex h-28 items-center justify-center border-b border-border bg-bg text-fg-muted">
+        <IlustracaoCategoria categoria={leilao.category} className="size-16" />
+      </div>
+      <div className="flex flex-1 flex-col justify-between gap-4 p-4">
+        <div className="flex flex-col gap-1">
+          <h2 className="line-clamp-2 text-lg font-semibold leading-snug">
+            {/* o link cobre o cartão inteiro (after:absolute), mas o texto lido é só o título */}
+            <Link to={`/leiloes/${leilao.id}`} className="after:absolute after:inset-0">{leilao.title}</Link>
+          </h2>
+          <p className="text-sm text-fg-muted">{ROTULO_CATEGORIA[leilao.category]} · {ROTULO_CONDICAO[leilao.condition]}</p>
         </div>
-        <div className="flex flex-col items-end text-right">
-          <span className={`tabular text-base ${aberto ? tom.classe : 'text-fg-muted'}`}>{aberto ? formatRestante(restante) : 'Encerrado'}</span>
-          <span className="min-h-4 text-xs text-fg-muted">{papel ?? (aberto ? tom.rotulo : null)}</span>
+        <div className="flex items-end justify-between gap-3">
+          <div className="flex flex-col">
+            <span className="text-xs text-fg-muted">{leilao.currentBidAmount === null ? 'Lance inicial' : 'Lance atual'}</span>
+            <span className="tabular text-3xl font-semibold leading-none">{formatCreditos(leilao.currentBidAmount ?? leilao.startingPrice)}</span>
+          </div>
+          <div className="flex flex-col items-end text-right">
+            <span className={`tabular text-base ${aberto ? tom.classe : 'text-fg-muted'}`}>{aberto ? formatRestante(restante) : 'Encerrado'}</span>
+            <span className="min-h-4 text-xs text-fg-muted">{papel ?? (aberto ? tom.rotulo : null)}</span>
+          </div>
         </div>
       </div>
     </article>
