@@ -14,7 +14,7 @@ import { formatCreditos } from '@/utils/format';
 export default function LeilaoPage() {
   const { id = '' } = useParams();
   useSalaDoLeilao(id);
-  const session = useAuthStore((s) => s.session);
+  const meuId = useAuthStore((s) => s.session?.participantId);
   const leilao = useLeilaoQuery(id);
   const lances = useLancesQuery(id);
 
@@ -26,11 +26,11 @@ export default function LeilaoPage() {
       </section>
     );
   }
-  if (leilao.isPending || !session) return <LeilaoSkeleton />;
+  if (leilao.isPending || !meuId) return <LeilaoSkeleton />;
 
   const a = leilao.data;
   const encerrado = a.status === 'Closed';
-  const sou = { criador: a.creatorParticipantId === session.participantId, lider: a.leaderParticipantId === session.participantId };
+  const sou = { criador: a.creatorParticipantId === meuId, lider: a.leaderParticipantId === meuId };
   const podeDarLance = !encerrado && !sou.criador;
 
   return (
@@ -58,14 +58,13 @@ export default function LeilaoPage() {
               <Contagem endsAt={a.endsAt} encerrado={encerrado} />
             </div>
 
-            <AvisosDoLeilao leilao={a} meuId={session.participantId} />
+            <AvisosDoLeilao leilao={a} meuId={meuId} />
 
             {podeDarLance ? (
               <FormularioDeLance
                 auctionId={a.id}
                 minimo={a.nextMinimumBid}
                 incremento={a.minIncrement}
-                disponivel={session.credits}
                 jaReservado={sou.lider ? (a.currentBidAmount ?? 0) : 0}
               />
             ) : null}
@@ -91,7 +90,7 @@ export default function LeilaoPage() {
             Lances <span className="tabular text-sm font-normal text-fg-muted">{a.bidCount}</span>
           </h2>
           {lances.isError ? <ErrorAlert error={lances.error} /> : null}
-          {lances.data ? <HistoricoDeLances lances={lances.data} meuId={session.participantId} /> : lances.isPending ? <LancesSkeleton /> : null}
+          {lances.data ? <HistoricoDeLances lances={lances.data} meuId={meuId} /> : lances.isPending ? <LancesSkeleton /> : null}
         </aside>
       </div>
     </FadeEntrada>

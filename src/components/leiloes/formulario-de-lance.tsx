@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { Button } from '@/components/primitives/button';
 import { errorMessage } from '@/services/api/axios-client';
 import { useDarLanceMutation } from '@/services/api/auctions';
+import { useAuthStore } from '@/store/auth-store';
 import { formatCreditos } from '@/utils/format';
 
 /** Espelha as regras do servidor só para responder sem rede; ele segue como autoridade. Quem lidera só reserva a diferença (`jaReservado`). */
@@ -25,11 +26,12 @@ export type FormularioDeLanceProps = {
   auctionId: string;
   minimo: number;
   incremento: number;
-  disponivel: number;
   jaReservado: number;
 };
 
-export function FormularioDeLance({ auctionId, minimo, incremento, disponivel, jaReservado }: FormularioDeLanceProps) {
+export function FormularioDeLance({ auctionId, minimo, incremento, jaReservado }: FormularioDeLanceProps) {
+  // O saldo muda a cada lance; lido aqui, só o formulário renderiza (a página não).
+  const disponivel = useAuthStore((s) => s.session?.credits ?? 0);
   const schema = schemaDoLance(minimo, disponivel, jaReservado);
   const dar = useDarLanceMutation(auctionId);
   const { register, handleSubmit, setValue, formState } = useForm<z.input<typeof schema>, unknown, z.output<typeof schema>>({
