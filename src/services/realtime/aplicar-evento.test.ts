@@ -1,9 +1,9 @@
 import { queryClient } from '@/lib/query-client';
 import { auctionKeys } from '@/services/api/auctions/api-auctions.queries';
-import type { AuctionDetail, BidItem } from '@/services/api/auctions/api-auctions.types';
+import type { AuctionDetail, BidItem, QuestionItem } from '@/services/api/auctions/api-auctions.types';
 import { useAuthStore } from '@/store/auth-store';
 import { useLiveStore } from '@/store/live-store';
-import { aplicarEncerrado, aplicarLance, aplicarSuperado, type BidPlacedEvent } from './aplicar-evento';
+import { aplicarEncerrado, aplicarLance, aplicarPergunta, aplicarResposta, aplicarSuperado, type BidPlacedEvent } from './aplicar-evento';
 
 const ID = 'leilao-1';
 const fim = '2026-12-22T20:00:00.000Z';
@@ -87,5 +87,29 @@ describe('aplicarEncerrado', () => {
 
     aplicarEncerrado({ auctionId: ID, winnerParticipantId: 'p1', winningAmount: 120, closedAt: fim, releasedAmount: 80 });
     expect(useAuthStore.getState().session!.credits).toBe(880);
+  });
+});
+
+describe('perguntas ao vivo', () => {
+  const pergunta = { auctionId: ID, questionId: 'q1', askerParticipantId: 'p1', askerDisplayName: 'Ana', text: 'Funciona?', createdAt: fim };
+
+  beforeEach(() => queryClient.setQueryData<QuestionItem[]>(auctionKeys.perguntas(ID), []));
+
+  it('põe a pergunta no topo, uma vez só', () => {
+    aplicarPergunta(pergunta);
+    aplicarPergunta(pergunta);
+
+    expect(queryClient.getQueryData<QuestionItem[]>(auctionKeys.perguntas(ID))).toHaveLength(1);
+  });
+
+  it('a resposta chega na pergunta certa', () => {
+    aplicarPergunta(pergunta);
+    aplicarPergunta({ ...pergunta, questionId: 'q2' });
+
+    aplicarResposta({ auctionId: ID, questionId: 'q1', answer: 'Sim.', answeredAt: fim });
+
+    const lista = queryClient.getQueryData<QuestionItem[]>(auctionKeys.perguntas(ID))!;
+    expect(lista.find((q) => q.id === 'q1')?.answer).toBe('Sim.');
+    expect(lista.find((q) => q.id === 'q2')?.answer).toBeNull();
   });
 });

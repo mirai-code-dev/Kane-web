@@ -2,9 +2,11 @@ import { Link, useParams } from 'react-router';
 import { ErrorAlert } from '@/components/alerts/error-alert';
 import { AvisosDoLeilao } from '@/components/leiloes/avisos-do-leilao';
 import { Contagem } from '@/components/leiloes/contagem';
+import { CurvaDeLances } from '@/components/leiloes/curva-de-lances';
 import { FormularioDeLance } from '@/components/leiloes/formulario-de-lance';
-import { IlustracaoCategoria } from '@/components/leiloes/ilustracao-categoria';
 import { HistoricoDeLances } from '@/components/leiloes/historico-de-lances';
+import { IlustracaoCategoria } from '@/components/leiloes/ilustracao-categoria';
+import { PerguntasDoLeilao } from '@/components/leiloes/perguntas-do-leilao';
 import { FadeEntrada } from '@/components/primitives/fade-entrada';
 import { LancesSkeleton, LeilaoSkeleton } from '@/components/skeletons/leilao-skeleton';
 import { useSalaDoLeilao } from '@/hooks/ui/use-sala-do-leilao';
@@ -87,6 +89,15 @@ export default function LeilaoPage() {
               />
             ) : null}
           </section>
+
+          {lances.data && lances.data.length >= 2 ? (
+            <section aria-labelledby="curva" className="flex flex-col gap-2">
+              <h2 id="curva" className="text-lg font-semibold">Curva de lances</h2>
+              <CurvaDeLances lances={lances.data} encerradoEm={a.closedAt} />
+            </section>
+          ) : null}
+
+          <PerguntasDoLeilao auctionId={a.id} podePerguntar={!encerrado && !sou.criador} />
 
           <section aria-labelledby="regras" className="flex flex-col gap-2">
             <h2 id="regras" className="text-lg font-semibold">Regras deste leilão</h2>

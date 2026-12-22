@@ -1,6 +1,6 @@
 import { queryClient } from '@/lib/query-client';
 import { auctionKeys } from '@/services/api/auctions/api-auctions.queries';
-import type { AuctionDetail, BidItem } from '@/services/api/auctions/api-auctions.types';
+import type { AuctionDetail, BidItem, QuestionItem } from '@/services/api/auctions/api-auctions.types';
 import { useAuthStore } from '@/store/auth-store';
 import { useLiveStore } from '@/store/live-store';
 
@@ -9,6 +9,11 @@ export type BidPlacedEvent = {
 };
 export type OutbidEvent = { participantId: string; auctionId: string; yourAmount: number; newAmount: number; releasedAmount: number };
 export type AuctionClosedEvent = { auctionId: string; winnerParticipantId: string | null; winningAmount: number | null; closedAt: string; releasedAmount: number };
+
+export type QuestionAskedEvent = {
+  auctionId: string; questionId: string; askerParticipantId: string; askerDisplayName: string; text: string; createdAt: string;
+};
+export type QuestionAnsweredEvent = { auctionId: string; questionId: string; answer: string; answeredAt: string };
 
 // Idempotente: o mesmo lance chega pela resposta do POST e pelo SignalR.
 export function aplicarLance(e: BidPlacedEvent) {
@@ -57,3 +62,21 @@ export function aplicarEncerrado(e: AuctionClosedEvent) {
 }
 
 export const aplicarObservando = (auctionId: string, quantos: number) => useLiveStore.getState().observando(auctionId, quantos);
+
+// Idempotente, como os lances: a pergunta chega pelo POST (releitura) e pelo SignalR.
+export function aplicarPergunta(e: QuestionAskedEvent) {
+  queryClient.setQueryData<QuestionItem[]>(auctionKeys.perguntas(e.auctionId), (atual) => {
+    if (!atual || atual.some((q) => q.id === e.questionId)) return atual;
+    const nova: QuestionItem = {
+      id: e.questionId, askerParticipantId: e.askerParticipantId, askerDisplayName: e.askerDisplayName, text: e.text,
+      answer: null, createdAt: e.createdAt, answeredAt: null,
+    };
+    return [nova, ...atual].slice(0, 50);
+  });
+}
+
+export function aplicarResposta(e: QuestionAnsweredEvent) {
+  queryClient.setQueryData<QuestionItem[]>(auctionKeys.perguntas(e.auctionId), (atual) =>
+    atual?.map((q) => (q.id === e.questionId ? { ...q, answer: e.answer, answeredAt: e.answeredAt } : q)),
+  );
+}

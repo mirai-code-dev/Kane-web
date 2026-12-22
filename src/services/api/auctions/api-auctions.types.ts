@@ -46,3 +46,13 @@ export type PlaceBidRequest = { amount: number; maxAmount?: number };
 export type PlaceBidResponse = {
   bidId: string; auctionId: string; amount: number; placedAt: string; endsAt: string; availableCredits: number; currentAmount: number; isLeader: boolean;
 };
+
+export type QuestionItem = {
+  id: string;
+  askerParticipantId: string;
+  askerDisplayName: string;
+  text: string;
+  answer: string | null;
+  createdAt: string;
+  answeredAt: string | null;
+};
