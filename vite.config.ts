@@ -1,0 +1,15 @@
+import { fileURLToPath, URL } from 'node:url';
+import { defineConfig } from 'vitest/config';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+
+// A Api do Kane roda em 127.0.0.1:5200 (launchSettings). O proxy evita CORS em desenvolvimento;
+// `ws: true` leva o WebSocket do SignalR junto.
+const API = 'http://127.0.0.1:5200';
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  server: { proxy: { '/api': API, '/hubs': { target: API, ws: true } } },
+  test: { environment: 'jsdom', globals: true, setupFiles: ['./vitest.setup.ts'] },
+});
