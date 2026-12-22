@@ -50,11 +50,13 @@ export default function LeiloesPage() {
               ))}
             </ul>
           )}
-          <nav aria-label="Paginação" className="flex items-center justify-between text-sm">
-            <Button compacto disabled={page <= 1} onClick={() => irPara(page - 1)}>Anterior</Button>
-            <span role="status" className="tabular text-fg-muted">Página {leiloes.data.pagination.currentPage} de {Math.max(1, leiloes.data.pagination.totalPages)}</span>
-            <Button compacto disabled={page >= leiloes.data.pagination.totalPages} onClick={() => irPara(page + 1)}>Próxima</Button>
-          </nav>
+          {leiloes.data.pagination.totalPages > 1 ? (
+            <nav aria-label="Paginação" className="flex items-center justify-between text-sm">
+              <Button compacto disabled={page <= 1} onClick={() => irPara(page - 1)}>Anterior</Button>
+              <span role="status" className="tabular text-fg-muted">Página {leiloes.data.pagination.currentPage} de {Math.max(1, leiloes.data.pagination.totalPages)}</span>
+              <Button compacto disabled={page >= leiloes.data.pagination.totalPages} onClick={() => irPara(page + 1)}>Próxima</Button>
+            </nav>
+          ) : null}
         </FadeEntrada>
       ) : null}
     </section>
