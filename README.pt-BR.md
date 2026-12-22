@@ -111,4 +111,10 @@ KANE_API=http://127.0.0.1:5300 bun run dev   # outra porta da API
 bun run typecheck && bun run lint && bun run test && bun run build
 ```
 
+### Imagem e CI
+
+O `Dockerfile` constrói o app e o serve com nginx, que também leva `/api` e `/hubs` (com WebSocket) até a API. O `compose.full.yaml` do repositório do back sobe tudo. O pacote de UI privado entra como contexto de build nomeado (`mirai-ui`), é construído do fonte e ligado com `bun link`, então nada dele é publicado. O nginx registra só o caminho, porque o token do SignalR viaja na query.
+
+A CI baixa o `mirai-code-ui` com o segredo `UI_REPO_TOKEN` (token fine-grained com leitura só nesse repositório) e roda typecheck, lint, testes e build.
+
 Feito por [Mirai Code](https://github.com/mirai-code-dev).
