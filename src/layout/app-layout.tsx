@@ -11,12 +11,12 @@ export function AppLayout() {
           <span aria-hidden className="size-2 rounded-full bg-ok" />
           Kane
         </Link>
-        <nav className="flex items-center gap-6">
+        <nav className="flex items-center gap-3 sm:gap-6">
           <NavLink
             to="/como-funciona"
             className={({ isActive }) =>
               [
-                'rounded-md border px-3 py-1.5 text-sm font-medium text-fg transition-colors hover:bg-surface-raised',
+                'whitespace-nowrap rounded-md border px-3 py-1.5 text-sm font-medium text-fg transition-colors hover:bg-surface-raised',
                 isActive ? 'border-primary' : 'border-border',
               ].join(' ')
             }
