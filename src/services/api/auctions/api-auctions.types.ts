@@ -1,6 +1,6 @@
 export type AuctionStatus = 'Open' | 'Closed';
-/** `Sold` é encerrado com vencedor: só existe como filtro da lista. */
-export type AuctionFilter = AuctionStatus | 'Sold';
+/** `Won` são os encerrados que a própria sessão venceu: só existe como filtro da lista. */
+export type AuctionFilter = AuctionStatus | 'Won';
 
 export type AuctionCategory = 'Music' | 'Photography' | 'Timepieces' | 'Maps' | 'Furniture' | 'Electronics' | 'Collectibles' | 'Science' | 'Other';
 export type ItemCondition = 'Excellent' | 'Good' | 'Worn' | 'Restored';

@@ -11,7 +11,7 @@ import { useBuscarLeiloesQuery, type AuctionFilter } from '@/services/api/auctio
 const STATUS: { valor: AuctionFilter; rotulo: string }[] = [
   { valor: 'Open', rotulo: 'Abertos' },
   { valor: 'Closed', rotulo: 'Encerrados' },
-  { valor: 'Sold', rotulo: 'Arrematados' },
+  { valor: 'Won', rotulo: 'Meus arremates' },
 ];
 
 const VALORES = STATUS.map((s) => s.valor);
@@ -19,7 +19,10 @@ const VALORES = STATUS.map((s) => s.valor);
 const VAZIO: Record<AuctionFilter, { titulo: string; dica: string }> = {
   Open: { titulo: 'Nenhum leilão aberto agora.', dica: 'Os bots abrem novos a cada poucos segundos. Volte em instantes.' },
   Closed: { titulo: 'Nenhum leilão encerrado ainda.', dica: 'Os leilões que terminam aparecem aqui por um dia.' },
-  Sold: { titulo: 'Nenhum leilão arrematado ainda.', dica: 'Aparecem aqui os que terminaram com um vencedor, por um dia.' },
+  Won: {
+    titulo: 'Você ainda não arrematou nenhum leilão.',
+    dica: 'Aparecem aqui os encerrados em que o seu foi o maior lance, por um dia.',
+  },
 };
 
 export default function LeiloesPage() {
