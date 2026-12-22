@@ -17,3 +17,8 @@
 html, body { overflow-x: clip; background: var(--color-bg); color: var(--color-fg); font-family: 'Barlow', system-ui, sans-serif; }
 table, svg text, .tabular { font-variant-numeric: tabular-nums; }
 :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+/* partes do navegador que também carregam a marca: seleção, cursor de texto e barra de rolagem */
+::selection { background: var(--color-violet-700); color: var(--color-on-primary); }
+input { caret-color: var(--color-accent); }
+html { scrollbar-color: var(--color-border) transparent; }

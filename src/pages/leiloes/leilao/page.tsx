@@ -1,12 +1,13 @@
 import { Link, useParams } from 'react-router';
+import { ErrorAlert } from '@/components/alerts/error-alert';
 import { AvisosDoLeilao } from '@/components/leiloes/avisos-do-leilao';
 import { Contagem } from '@/components/leiloes/contagem';
 import { FormularioDeLance } from '@/components/leiloes/formulario-de-lance';
 import { HistoricoDeLances } from '@/components/leiloes/historico-de-lances';
 import { FadeEntrada } from '@/components/primitives/fade-entrada';
+import { LancesSkeleton, LeilaoSkeleton } from '@/components/skeletons/leilao-skeleton';
 import { useSalaDoLeilao } from '@/hooks/ui/use-sala-do-leilao';
 import { useLancesQuery, useLeilaoQuery } from '@/services/api/auctions';
-import { errorMessage } from '@/services/api/axios-client';
 import { useAuthStore } from '@/store/auth-store';
 import { formatCreditos } from '@/utils/format';
 
@@ -20,12 +21,12 @@ export default function LeilaoPage() {
   if (leilao.isError) {
     return (
       <section className="flex flex-col gap-3">
-        <p role="alert" className="text-error">{errorMessage(leilao.error)}</p>
+        <ErrorAlert error={leilao.error} />
         <Link to="/" className="text-primary underline">Voltar aos leilões</Link>
       </section>
     );
   }
-  if (leilao.isPending || !session) return <p className="text-fg-muted">Carregando leilão…</p>;
+  if (leilao.isPending || !session) return <LeilaoSkeleton />;
 
   const a = leilao.data;
   const encerrado = a.status === 'Closed';
@@ -48,7 +49,10 @@ export default function LeilaoPage() {
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div className="flex flex-col gap-1">
                 <span className="text-sm text-fg-muted">{a.currentBidAmount === null ? 'Lance inicial' : 'Lance atual'}</span>
-                <span className="tabular text-6xl font-semibold leading-none">{formatCreditos(a.currentBidAmount ?? a.startingPrice)}</span>
+                {/* key = valor: quando um lance chega, o número novo entra em fade em vez de trocar de repente */}
+                <FadeEntrada key={a.currentBidAmount ?? 'inicial'}>
+                  <span className="tabular text-6xl font-semibold leading-none">{formatCreditos(a.currentBidAmount ?? a.startingPrice)}</span>
+                </FadeEntrada>
                 <span className="text-sm text-fg-muted">{a.leaderDisplayName ? `Líder: ${a.leaderDisplayName}` : 'Sem lances ainda'}</span>
               </div>
               <Contagem endsAt={a.endsAt} encerrado={encerrado} />
@@ -86,8 +90,8 @@ export default function LeilaoPage() {
           <h2 id="historico" className="flex items-baseline justify-between text-lg font-semibold">
             Lances <span className="tabular text-sm font-normal text-fg-muted">{a.bidCount}</span>
           </h2>
-          {lances.isError ? <p role="alert" className="text-sm text-error">{errorMessage(lances.error)}</p> : null}
-          {lances.data ? <HistoricoDeLances lances={lances.data} meuId={session.participantId} /> : <p className="text-sm text-fg-muted">Carregando lances…</p>}
+          {lances.isError ? <ErrorAlert error={lances.error} /> : null}
+          {lances.data ? <HistoricoDeLances lances={lances.data} meuId={session.participantId} /> : lances.isPending ? <LancesSkeleton /> : null}
         </aside>
       </div>
     </FadeEntrada>

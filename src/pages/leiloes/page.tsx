@@ -1,8 +1,11 @@
 import { useSearchParams } from 'react-router';
+import { ErrorAlert } from '@/components/alerts/error-alert';
+import { EstadoVazio } from '@/components/emptys/estado-vazio';
+import { Button } from '@/components/primitives/button';
 import { FadeEntrada } from '@/components/primitives/fade-entrada';
+import { CartoesSkeleton } from '@/components/skeletons/cartoes-skeleton';
 import { CartaoDeLeilao } from '@/pages/leiloes/cartao-de-leilao';
 import { useBuscarLeiloesQuery, type AuctionStatus } from '@/services/api/auctions';
-import { errorMessage } from '@/services/api/axios-client';
 
 const STATUS: { valor: AuctionStatus; rotulo: string }[] = [
   { valor: 'Open', rotulo: 'Abertos' },
@@ -21,29 +24,26 @@ export default function LeiloesPage() {
 
   return (
     <section className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-semibold">Leilões</h1>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="flex flex-col gap-1">
+          <h1 className="text-3xl font-semibold">Leilões</h1>
+          <p className="text-sm text-fg-muted">Escolha um e dê seu lance. Você começa com 10.000 créditos.</p>
+        </div>
         <div role="group" aria-label="Filtrar por situação" className="flex gap-2">
           {STATUS.map((s) => (
-            <button
-              key={s.valor}
-              type="button"
-              aria-pressed={status === s.valor}
-              onClick={() => trocarStatus(s.valor)}
-              className="rounded-md border border-border px-3 py-1.5 text-sm aria-pressed:border-primary aria-pressed:bg-surface-raised motion-safe:transition-[background-color,border-color]"
-            >
-              {s.rotulo}
-            </button>
+            <Button key={s.valor} compacto aria-pressed={status === s.valor} onClick={() => trocarStatus(s.valor)}>{s.rotulo}</Button>
           ))}
         </div>
       </div>
 
-      {leiloes.isError && <p role="alert" className="text-error">{errorMessage(leiloes.error)}</p>}
-      {leiloes.isPending && <p className="text-fg-muted">Carregando leilões…</p>}
-      {leiloes.data && (
+      {leiloes.isError ? <ErrorAlert error={leiloes.error} /> : null}
+      {leiloes.isPending ? <CartoesSkeleton /> : null}
+      {leiloes.data ? (
         <FadeEntrada key={`${status}/${page}`} className="flex flex-col gap-6">
           {leiloes.data.data.length === 0 ? (
-            <p className="text-fg-muted">Nenhum leilão por aqui ainda.</p>
+            <EstadoVazio titulo={status === 'Open' ? 'Nenhum leilão aberto agora.' : 'Nenhum leilão encerrado ainda.'}>
+              {status === 'Open' ? 'Os bots abrem novos a cada poucos segundos. Volte em instantes.' : 'Os leilões que terminam aparecem aqui por um dia.'}
+            </EstadoVazio>
           ) : (
             <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-4">
               {leiloes.data.data.map((a) => (
@@ -52,12 +52,12 @@ export default function LeiloesPage() {
             </ul>
           )}
           <nav aria-label="Paginação" className="flex items-center justify-between text-sm">
-            <button type="button" disabled={page <= 1} onClick={() => irPara(page - 1)} className="rounded-md border border-border px-3 py-1.5 disabled:opacity-50">Anterior</button>
+            <Button compacto disabled={page <= 1} onClick={() => irPara(page - 1)}>Anterior</Button>
             <span role="status" className="tabular text-fg-muted">Página {leiloes.data.pagination.currentPage} de {Math.max(1, leiloes.data.pagination.totalPages)}</span>
-            <button type="button" disabled={page >= leiloes.data.pagination.totalPages} onClick={() => irPara(page + 1)} className="rounded-md border border-border px-3 py-1.5 disabled:opacity-50">Próxima</button>
+            <Button compacto disabled={page >= leiloes.data.pagination.totalPages} onClick={() => irPara(page + 1)}>Próxima</Button>
           </nav>
         </FadeEntrada>
-      )}
+      ) : null}
     </section>
   );
 }

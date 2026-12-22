@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
+import { Button } from '@/components/primitives/button';
 import { errorMessage } from '@/services/api/axios-client';
 import { useDarLanceMutation } from '@/services/api/auctions';
 import { formatCreditos } from '@/utils/format';
@@ -57,21 +58,17 @@ export function FormularioDeLance({ auctionId, minimo, incremento, disponivel, j
           className="tabular min-w-0 flex-1 rounded-md border border-border bg-bg px-3 py-2.5 text-xl font-semibold aria-[invalid=true]:border-error"
           {...register('amount')}
         />
-        <button
-          type="submit"
-          disabled={dar.isPending}
-          className="rounded-md bg-primary-fill px-5 py-2.5 font-semibold text-on-primary motion-safe:transition-[background-color,opacity] hover:bg-violet-700 disabled:opacity-60"
-        >
+        <Button type="submit" variante="primario" disabled={dar.isPending} className="font-semibold">
           {dar.isPending ? 'Enviando' : 'Dar lance'}
-        </button>
+        </Button>
       </div>
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => setValue('amount', String(minimo), { shouldValidate: true })} className="rounded-md border border-border px-3 py-1 text-sm">
+        <Button compacto onClick={() => setValue('amount', String(minimo), { shouldValidate: true })}>
           Mínimo ({formatCreditos(minimo)})
-        </button>
-        <button type="button" onClick={() => setValue('amount', String(minimo + incremento), { shouldValidate: true })} className="rounded-md border border-border px-3 py-1 text-sm">
+        </Button>
+        <Button compacto onClick={() => setValue('amount', String(minimo + incremento), { shouldValidate: true })}>
           Subir {formatCreditos(incremento)} ({formatCreditos(minimo + incremento)})
-        </button>
+        </Button>
       </div>
       <p id="lance-ajuda" role={erro ? 'alert' : undefined} className={`text-sm ${erro ? 'text-error' : 'text-fg-muted'}`}>
         {erro ?? `Saldo livre: ${formatCreditos(disponivel)}. O valor do lance fica reservado enquanto você lidera.`}
