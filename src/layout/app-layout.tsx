@@ -1,4 +1,4 @@
-import { Link, Outlet, useLocation } from 'react-router';
+import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { FadeEntrada } from '@/components/primitives/fade-entrada';
 import { SaldoDaSessao } from '@/layout/saldo-da-sessao';
 
@@ -12,7 +12,17 @@ export function AppLayout() {
           Kane
         </Link>
         <nav className="flex items-center gap-6">
-          <Link to="/como-funciona" className="text-sm text-fg-muted hover:text-fg">Como funciona</Link>
+          <NavLink
+            to="/como-funciona"
+            className={({ isActive }) =>
+              [
+                'rounded-md border px-3 py-1.5 text-sm font-medium text-fg transition-colors hover:bg-surface-raised',
+                isActive ? 'border-primary' : 'border-border',
+              ].join(' ')
+            }
+          >
+            Como funciona
+          </NavLink>
           <SaldoDaSessao />
         </nav>
       </header>
