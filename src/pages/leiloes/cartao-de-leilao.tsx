@@ -7,6 +7,9 @@ import { formatCreditos, formatRestante } from '@/utils/format';
 import { ROTULO_CATEGORIA, ROTULO_CONDICAO } from '@/utils/item';
 import { tomDoTempo } from '@/utils/tempo';
 
+// Os leilões da demonstração duram poucos minutos: a barra mede o tempo que falta contra este teto.
+const JANELA_DA_BARRA_MS = 3 * 60_000;
+
 export type CartaoDeLeilaoProps = { leilao: AuctionSummary };
 
 export function CartaoDeLeilao({ leilao }: CartaoDeLeilaoProps) {
@@ -40,6 +43,11 @@ export function CartaoDeLeilao({ leilao }: CartaoDeLeilaoProps) {
           </div>
         </div>
       </div>
+      {aberto ? (
+        <div aria-hidden className="h-0.5 bg-border">
+          <div className={`h-full bg-current ${tom.rotulo ? tom.classe : 'text-primary'}`} style={{ width: `${Math.min(100, (restante / JANELA_DA_BARRA_MS) * 100)}%` }} />
+        </div>
+      ) : null}
     </article>
   );
 }

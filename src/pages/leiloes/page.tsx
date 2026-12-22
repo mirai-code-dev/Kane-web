@@ -4,6 +4,7 @@ import { EstadoVazio } from '@/components/emptys/estado-vazio';
 import { Button } from '@/components/primitives/button';
 import { FadeEntrada } from '@/components/primitives/fade-entrada';
 import { CartoesSkeleton } from '@/components/skeletons/cartoes-skeleton';
+import { useAgora } from '@/hooks/ui/use-agora';
 import { CartaoDeLeilao } from '@/pages/leiloes/cartao-de-leilao';
 import { useBuscarLeiloesQuery, type AuctionFilter } from '@/services/api/auctions';
 
@@ -27,6 +28,10 @@ export default function LeiloesPage() {
   const status = VALORES.find((v) => v === pedido) ?? 'Open';
   const page = Math.max(1, Number(params.get('page')) || 1);
   const leiloes = useBuscarLeiloesQuery({ status, page, pageSize: 12 });
+  const agora = useAgora();
+  // O Worker fecha com até alguns segundos de atraso: na aba Abertos, o que já passou do fim sai da lista na hora, sem esperar a
+  // releitura.
+  const visiveis = leiloes.data?.data.filter((a) => status !== 'Open' || new Date(a.endsAt).getTime() > agora) ?? [];
 
   const trocarStatus = (s: AuctionFilter) => setParams(s === 'Open' ? {} : { status: s }, { replace: true });
   const irPara = (p: number) => setParams({ ...(status === 'Open' ? {} : { status }), ...(p > 1 ? { page: String(p) } : {}) });
@@ -49,13 +54,13 @@ export default function LeiloesPage() {
       {leiloes.isPending ? <CartoesSkeleton /> : null}
       {leiloes.data ? (
         <FadeEntrada key={`${status}/${page}`} className="flex flex-col gap-6">
-          {leiloes.data.data.length === 0 ? (
+          {visiveis.length === 0 ? (
             <EstadoVazio titulo={VAZIO[status].titulo}>
               {VAZIO[status].dica}
             </EstadoVazio>
           ) : (
             <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-4">
-              {leiloes.data.data.map((a) => (
+              {visiveis.map((a) => (
                 <li key={a.id} className="min-w-0"><CartaoDeLeilao leilao={a} /></li>
               ))}
             </ul>

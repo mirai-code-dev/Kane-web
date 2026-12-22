@@ -8,7 +8,7 @@ const DURACAO_DO_AVISO_MS = 8_000;
 export type AvisosDoLeilaoProps = { leilao: AuctionDetail; meuId: string };
 
 type Tom = 'ok' | 'warn' | 'error' | 'neutro';
-const borda: Record<Tom, string> = { ok: 'border-ok', warn: 'border-warn', error: 'border-error', neutro: 'border-border' };
+const borda: Record<Tom, string> = { ok: 'border-l-ok', warn: 'border-l-warn', error: 'border-l-error', neutro: 'border-l-border' };
 const titulo: Record<Tom, string> = { ok: 'text-ok', warn: 'text-warn', error: 'text-error', neutro: 'text-fg' };
 
 type Aviso = { tom: Tom; titulo: string; texto: string };
@@ -42,7 +42,7 @@ export function AvisosDoLeilao({ leilao, meuId }: AvisosDoLeilaoProps) {
   return (
     <div role="status" className="flex flex-col gap-2">
       {avisos.map((a) => (
-        <p key={a.titulo} className={`rounded-md border bg-bg px-3 py-2 text-sm motion-safe:animate-[fade-rota_250ms_ease-out_backwards] ${borda[a.tom]}`}>
+        <p key={a.titulo} className={`border-l-2 bg-bg px-3 py-2 text-sm motion-safe:animate-[fade-rota_250ms_ease-out_backwards] ${borda[a.tom]}`}>
           <strong className={`font-semibold ${titulo[a.tom]}`}>{a.titulo}</strong> <span className="text-fg-muted">{a.texto}</span>
         </p>
       ))}

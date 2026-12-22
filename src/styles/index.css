@@ -1,6 +1,18 @@
 @import "tailwindcss";
 @import "@mirai-code-dev/ui/theme.css";
 
+/* superfícies neutras: o violeta da marca fica só na ação e no foco, não no fundo (o tema da Mirai tinge tudo de roxo) */
+@theme static {
+  --color-bg: #0e0e10;
+  --color-surface: #151518;
+  --color-surface-raised: #1c1c20;
+  --color-border: #2a2a2f;
+  --color-fg: #ececef;
+  --color-fg-muted: #9b9ba3;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
 /* movimento: 250 ms e ease-out definidos UMA vez (padrao frontend-react, secao 3) */
 @theme {
   --default-transition-duration: 250ms;
