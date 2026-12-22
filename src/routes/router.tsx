@@ -18,6 +18,7 @@ export const router = createBrowserRouter([
     element: <AppLayout />,
     children: [
       { index: true, lazy: async () => ({ Component: (await import('@/pages/leiloes/page')).default }) },
+      { path: 'como-funciona', lazy: async () => ({ Component: (await import('@/pages/como-funciona/page')).default }) },
       { path: 'leiloes/:id', lazy: async () => ({ Component: (await import('@/pages/leiloes/leilao/page')).default }) },
     ],
   },
