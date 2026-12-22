@@ -1,7 +1,4 @@
-/**
- * O fim do leilão é decidido pelo relógio do servidor; o do navegador pode estar adiantado ou atrasado.
- * Guardamos a diferença medida no cabeçalho `Date` das respostas (precisão de 1 s, o bastante para uma contagem).
- */
+// O fim do leilão vale no relógio do servidor; a diferença vem do cabeçalho `Date` (precisão de 1 s, o bastante para a contagem).
 let deslocamentoMs = 0;
 
 export const ajustarRelogio = (dataDoServidor: string) => {

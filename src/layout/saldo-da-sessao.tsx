@@ -1,7 +1,6 @@
 import { useAuthStore } from '@/store/auth-store';
 import { formatCreditos } from '@/utils/format';
 
-/** Mostra o nome gerado e o saldo inicial; o saldo vivo chega com a tela do leilão (resposta do lance). */
 export function SaldoDaSessao() {
   const session = useAuthStore((s) => s.session);
   if (!session) return null;

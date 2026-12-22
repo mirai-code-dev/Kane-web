@@ -1,9 +1,7 @@
 import type { ButtonHTMLAttributes } from 'react';
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  /** `primario` é a ação da tela (uma por vez); `secundario` é o resto. */
   variante?: 'primario' | 'secundario';
-  /** Botão de uma linha, para atalhos e filtros. */
   compacto?: boolean;
 };
 

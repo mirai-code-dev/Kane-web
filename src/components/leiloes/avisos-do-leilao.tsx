@@ -3,7 +3,6 @@ import type { AuctionDetail } from '@/services/api/auctions';
 import { useLiveStore } from '@/store/live-store';
 import { formatCreditos } from '@/utils/format';
 
-/** Quanto tempo um aviso de "acabou de acontecer" fica na tela. */
 const DURACAO_DO_AVISO_MS = 8_000;
 
 export type AvisosDoLeilaoProps = { leilao: AuctionDetail; meuId: string };
@@ -14,7 +13,6 @@ const titulo: Record<Tom, string> = { ok: 'text-ok', warn: 'text-warn', error: '
 
 type Aviso = { tom: Tom; titulo: string; texto: string };
 
-/** O que a pessoa precisa saber agora. O título escrito carrega o sentido; a cor da borda só reforça. */
 export function AvisosDoLeilao({ leilao, meuId }: AvisosDoLeilaoProps) {
   const agora = useAgora();
   const prorrogacao = useLiveStore((s) => s.prorrogacao[leilao.id]);

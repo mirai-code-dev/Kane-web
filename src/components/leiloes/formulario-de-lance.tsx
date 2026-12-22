@@ -6,11 +6,7 @@ import { errorMessage } from '@/services/api/axios-client';
 import { useDarLanceMutation } from '@/services/api/auctions';
 import { formatCreditos } from '@/utils/format';
 
-/**
- * As regras do servidor, espelhadas aqui só para responder sem viagem de rede. O servidor continua sendo a
- * autoridade (outro lance pode chegar antes) e a mensagem dele aparece se divergir.
- * `jaReservado` é o que o próprio participante já tem reservado neste leilão (quem lidera só reserva a diferença).
- */
+/** Espelha as regras do servidor só para responder sem rede; ele segue como autoridade. Quem lidera só reserva a diferença (`jaReservado`). */
 export const schemaDoLance = (minimo: number, disponivel: number, jaReservado: number) =>
   z.object({
     amount: z
@@ -27,7 +23,6 @@ export const schemaDoLance = (minimo: number, disponivel: number, jaReservado: n
 
 export type FormularioDeLanceProps = {
   auctionId: string;
-  /** Próximo lance mínimo aceito. */
   minimo: number;
   incremento: number;
   disponivel: number;

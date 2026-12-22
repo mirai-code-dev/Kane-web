@@ -9,7 +9,6 @@ export const auctionKeys = {
   lances: (id: string) => ['listar-lances', id] as const,
 };
 
-/** Só dispara com sessão: sem ela, a Api responde 401. */
 const useTemSessao = () => useAuthStore((s) => s.session) !== null;
 
 export const useBuscarLeiloesQuery = (params: SearchAuctionsParams) =>

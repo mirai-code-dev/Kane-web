@@ -13,7 +13,6 @@ const STATUS: { valor: AuctionStatus; rotulo: string }[] = [
 ];
 
 export default function LeiloesPage() {
-  // URL como estado: o que se compartilha ou volta. Padrão (abertos, página 1) = parâmetro ausente.
   const [params, setParams] = useSearchParams();
   const status: AuctionStatus = params.get('status') === 'Closed' ? 'Closed' : 'Open';
   const page = Math.max(1, Number(params.get('page')) || 1);

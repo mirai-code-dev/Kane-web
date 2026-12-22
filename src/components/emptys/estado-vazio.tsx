@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 
 export type EstadoVazioProps = {
   titulo: string;
-  /** O que a pessoa pode fazer a seguir. */
   children?: ReactNode;
 };
 

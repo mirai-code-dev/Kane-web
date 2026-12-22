@@ -1,6 +1,5 @@
 import { Bloco } from '@/components/primitives/bloco';
 
-/** Só a coluna de lances: ela carrega à parte da tela e tem o seu skeleton. */
 export function LancesSkeleton() {
   return (
     <div role="status" aria-label="Carregando lances" className="flex flex-col gap-2">
@@ -9,7 +8,6 @@ export function LancesSkeleton() {
   );
 }
 
-/** Formato da tela do leilão: título, palco (preço, tempo, campo) e a coluna de lances. */
 export function LeilaoSkeleton() {
   return (
     <div role="status" aria-label="Carregando leilão" className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">

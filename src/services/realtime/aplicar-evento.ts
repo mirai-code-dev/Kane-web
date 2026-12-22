@@ -10,7 +10,7 @@ export type BidPlacedEvent = {
 export type OutbidEvent = { participantId: string; auctionId: string; yourAmount: number; newAmount: number };
 export type AuctionClosedEvent = { auctionId: string; winnerParticipantId: string | null; winningAmount: number | null; closedAt: string };
 
-/** Idempotente: o mesmo lance chega pela resposta do POST e pelo SignalR, e o segundo é ignorado. */
+// Idempotente: o mesmo lance chega pela resposta do POST e pelo SignalR.
 export function aplicarLance(e: BidPlacedEvent) {
   const lances = queryClient.getQueryData<BidItem[]>(auctionKeys.lances(e.auctionId));
   if (lances?.some((b) => b.id === e.bidId)) return;

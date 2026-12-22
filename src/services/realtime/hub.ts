@@ -3,7 +3,7 @@ import { queryClient } from '@/lib/query-client';
 import { useAuthStore } from '@/store/auth-store';
 import { aplicarEncerrado, aplicarLance, aplicarSuperado } from './aplicar-evento';
 
-/** Uma conexão para o app todo: `Outbid` vai ao usuário (não ao grupo), então o saldo precisa continuar certo fora da tela do leilão. */
+// Uma conexão para o app todo: `Outbid` vai ao usuário, não ao grupo, e o saldo precisa estar certo fora da tela do leilão.
 let conexao: HubConnection | undefined;
 const salas = new Set<string>();
 
@@ -40,5 +40,4 @@ export async function sairDaSala(auctionId: string) {
   if (conexao?.state === HubConnectionState.Connected) await conexao.invoke('LeaveAuction', auctionId);
 }
 
-/** Abre a conexão só para receber `Outbid` (saldo), sem entrar em sala. */
 export const conectarAoVivo = () => garantir().catch(() => undefined);

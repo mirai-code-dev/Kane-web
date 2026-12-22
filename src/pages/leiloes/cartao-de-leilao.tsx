@@ -7,7 +7,6 @@ import { tomDoTempo } from '@/utils/tempo';
 
 export type CartaoDeLeilaoProps = { leilao: AuctionSummary };
 
-/** Preço à esquerda (o que se compara), tempo à direita (o que apressa). O papel da pessoa no leilão vai escrito embaixo. */
 export function CartaoDeLeilao({ leilao }: CartaoDeLeilaoProps) {
   const meuId = useAuthStore((s) => s.session?.participantId);
   const restante = new Date(leilao.endsAt).getTime() - useAgora();

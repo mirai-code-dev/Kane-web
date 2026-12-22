@@ -3,11 +3,9 @@ import { formatCreditos, formatHora } from '@/utils/format';
 
 export type HistoricoDeLancesProps = {
   lances: BidItem[];
-  /** Id do participante da sessão, para marcar os lances dele com texto. */
   meuId: string;
 };
 
-/** Do mais recente para o mais antigo. O primeiro é o que lidera. Lance novo entra com fade (a linha monta). */
 export function HistoricoDeLances({ lances, meuId }: HistoricoDeLancesProps) {
   if (lances.length === 0) return <p className="text-sm text-fg-muted">Nenhum lance ainda. O primeiro define o ritmo.</p>;
 

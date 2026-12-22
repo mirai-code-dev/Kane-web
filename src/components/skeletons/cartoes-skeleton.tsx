@@ -2,7 +2,6 @@ import { Bloco } from '@/components/primitives/bloco';
 
 export type CartoesSkeletonProps = { quantidade?: number };
 
-/** Mesmo formato e mesma grade da lista: o conteúdo real entra sem a tela pular. */
 export function CartoesSkeleton({ quantidade = 6 }: CartoesSkeletonProps) {
   return (
     <ul role="status" aria-label="Carregando leilões" className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-4">

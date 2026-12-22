@@ -1,9 +1,6 @@
 export type BlocoProps = { className?: string };
 
-/**
- * Peça do skeleton: um retângulo com a cor de superfície. Estático de propósito: um shimmer em loop é
- * movimento sem informação, e o dado entra em fade por cima (FadeEntrada), que já diz "chegou".
- */
+/** Estático de propósito: shimmer em loop é movimento sem informação, e o dado já entra em fade por cima. */
 export function Bloco({ className }: BlocoProps) {
   return <div aria-hidden className={`rounded-md bg-surface-raised ${className ?? ''}`} />;
 }

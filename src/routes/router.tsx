@@ -4,7 +4,6 @@ import { iniciarSessao } from '@/services/api/sessions';
 import { conectarAoVivo } from '@/services/realtime/hub';
 import { useAuthStore } from '@/store/auth-store';
 
-/** Todo visitante é anônimo: sem sessão guardada (ou vencida), abre uma antes de renderizar. */
 async function garantirSessao() {
   const { session, set } = useAuthStore.getState();
   const vencida = session && new Date(session.expiresAt).getTime() <= Date.now();

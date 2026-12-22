@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-/** O que aconteceu AGORA e a tela precisa dizer (não é dado do servidor, é aviso). Some por idade, não por efeito. */
+// Avisos do que acabou de acontecer, não dado do servidor. Somem por idade, não por efeito.
 type LiveState = {
   prorrogacao: Record<string, { em: number; segundos: number }>;
   superado: Record<string, { em: number; seuLance: number; novoLance: number }>;

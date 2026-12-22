@@ -3,13 +3,10 @@ import { formatRelogio } from '@/utils/format';
 import { tomDoTempo } from '@/utils/tempo';
 
 export type ContagemProps = {
-  /** Fim do leilão, no relógio do servidor. */
   endsAt: string;
-  /** Leilão fechado: a contagem para e mostra o estado final. */
   encerrado: boolean;
 };
 
-/** O tempo que falta, grande. A cor muda nos últimos minutos, e o rótulo escrito garante que a cor não seja o único sinal. */
 export function Contagem({ endsAt, encerrado }: ContagemProps) {
   const restante = new Date(endsAt).getTime() - useAgora();
   const acabou = encerrado || restante <= 0;

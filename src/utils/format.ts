@@ -1,9 +1,8 @@
 const inteiro = new Intl.NumberFormat('pt-BR');
 
-/** Créditos são inteiros; sem símbolo de moeda, porque não são dinheiro. */
+// Sem símbolo de moeda: créditos não são dinheiro.
 export const formatCreditos = (valor: number) => inteiro.format(valor);
 
-/** "12 min", "3 h 05 min", "42 s": o resto do tempo, no tamanho que a pessoa lê de relance. */
 export function formatRestante(ms: number): string {
   if (ms <= 0) return 'Encerrado';
   const s = Math.floor(ms / 1000);
@@ -13,7 +12,6 @@ export function formatRestante(ms: number): string {
   return `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')} min`;
 }
 
-/** Relógio da contagem: "02:05", ou "1:03:05" a partir de uma hora. */
 export function formatRelogio(ms: number): string {
   const total = Math.max(0, Math.floor(ms / 1000));
   const h = Math.floor(total / 3600);
@@ -22,5 +20,4 @@ export function formatRelogio(ms: number): string {
   return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
 }
 
-/** "14:32:05": hora do lance, no fuso de quem vê. */
 export const formatHora = (iso: string) => new Date(iso).toLocaleTimeString('pt-BR');
