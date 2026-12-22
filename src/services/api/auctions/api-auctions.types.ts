@@ -23,3 +23,14 @@ export type PagedResponse<T> = {
 };
 
 export type SearchAuctionsParams = { text?: string; status?: AuctionStatus; page?: number; pageSize?: number };
+
+export type AuctionDetail = AuctionSummary & {
+  creatorDisplayName: string;
+  leaderDisplayName: string | null;
+  bidCount: number;
+  closedAt: string | null;
+};
+
+export type BidItem = { id: string; amount: number; participantId: string; displayName: string; placedAt: string };
+
+export type PlaceBidResponse = { bidId: string; auctionId: string; amount: number; placedAt: string; endsAt: string; availableCredits: number };

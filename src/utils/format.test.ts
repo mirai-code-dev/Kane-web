@@ -1,4 +1,4 @@
-import { formatCreditos, formatRestante } from './format';
+import { formatCreditos, formatRelogio, formatRestante } from './format';
 
 describe('formatRestante', () => {
   it.each([
@@ -11,3 +11,11 @@ describe('formatRestante', () => {
 });
 
 it('formatCreditos agrupa milhares', () => expect(formatCreditos(10000).replace(/\s/g, ' ')).toBe('10.000'));
+
+describe('formatRelogio', () => {
+  it.each([
+    [-10, '00:00'],
+    [125_000, '02:05'],
+    [3_785_000, '1:03:05'],
+  ])('%i ms vira %s', (ms, texto) => expect(formatRelogio(ms)).toBe(texto));
+});
