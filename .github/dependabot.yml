@@ -1,14 +1,5 @@
 version: 2
 
-# O Dependabot não usa a permissão de organização das Actions: para ler o repositório privado `workflows` (SHA do reusable workflow) precisa de token próprio,
-# guardado como segredo de Dependabot (não de Actions).
-registries:
-  workflows:
-    type: git
-    url: https://github.com
-    username: x-access-token
-    password: ${{ secrets.WORKFLOWS_READ_TOKEN }}
-
 updates:
   - package-ecosystem: bun
     directory: /
@@ -20,7 +11,6 @@ updates:
 
   - package-ecosystem: github-actions
     directories: ["/", "/.github/actions/preparar"]
-    registries: [workflows]
     schedule: { interval: weekly }
     cooldown: { default-days: 7 }
 
