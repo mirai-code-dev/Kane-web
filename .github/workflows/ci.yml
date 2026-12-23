@@ -1,4 +1,4 @@
-name: CI
+name: CI/CD
 
 on:
   push: { branches: [main] }
@@ -55,32 +55,21 @@ jobs:
         working-directory: kane-web
         run: bun run build
 
-  deploy:
+  publicar:
     name: Publicar
     needs: [qualidade, testes, build]
     # Só o que chegou em main e passou no CI vai ao ar; pull request nunca publica.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    environment: prd
-    # Sem cancelar: um deploy pela metade deixaria o site num estado misto.
-    concurrency: { group: deploy-prd, cancel-in-progress: false }
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { path: kane-web }
-      - uses: ./kane-web/.github/actions/preparar
-        with: { ui-token: "${{ secrets.UI_REPO_TOKEN }}" }
-      - name: Build de produção
-        working-directory: kane-web
-        env:
-          VITE_API_URL: ${{ vars.KANE_API_URL }}
-        # Sem a URL o app falaria com a própria origem e ficaria offline: melhor parar aqui do que publicar quebrado.
-        run: |
-          test -n "$VITE_API_URL" || { echo "Defina a variável KANE_API_URL no ambiente prd."; exit 1; }
-          bun run build
-      - name: Publicar
-        working-directory: kane-web
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: bun run deploy
+    uses: mirai-code-dev/workflows/.github/workflows/publicar-worker.yml@abd1bb40071ec3124e6adf4ff9581aebfcdf1e3c
+    with:
+      # Sem a URL o app falaria com a própria origem e ficaria offline: melhor parar aqui do que publicar quebrado.
+      build: |
+        test -n "$VITE_API_URL" || { echo "Defina a variável KANE_API_URL no ambiente prd."; exit 1; }
+        bun run build
+      deploy: bun run deploy
+      build-vars: '{"VITE_API_URL":"KANE_API_URL"}'
+      link-ui: true
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      UI_REPO_TOKEN: ${{ secrets.UI_REPO_TOKEN }}
