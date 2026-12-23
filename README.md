@@ -71,7 +71,7 @@ from `@mirai-code-dev/ui` (a private Mirai Code package), with Kane's neutral pa
 
 ```
 src/
-  components/   leiloes/ (form, curve, questions, history, notices), primitives/, skeletons/
+  components/   leiloes/ (form, curve, questions, history, notices), skeletons/
   pages/        leiloes/ (list and auction), como-funciona/
   services/
     api/        axios-client + <domain>/api-<domain>.{requests,queries,mutations,types}.ts

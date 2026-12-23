@@ -70,7 +70,7 @@ React 19, TypeScript, Vite, Tailwind v4, React Query, Zustand, react-hook-form c
 
 ```
 src/
-  components/   leiloes/ (formulário, curva, perguntas, histórico, avisos), primitives/, skeletons/
+  components/   leiloes/ (formulário, curva, perguntas, histórico, avisos), skeletons/
   pages/        leiloes/ (lista e leilão), como-funciona/
   services/
     api/        axios-client + <dominio>/api-<dominio>.{requests,queries,mutations,types}.ts
