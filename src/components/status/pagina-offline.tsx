@@ -1,4 +1,4 @@
-import { Button, FadeEntrada } from '@mirai-code-dev/ui';
+import { Button, FadeIn } from '@mirai-code-dev/ui';
 import { useAvisoQuery, useSaudeQuery } from '@/services/api/status';
 
 const MENSAGEM_PADRAO = 'O Kane é uma demonstração e o servidor fica desligado de vez em quando. Volte daqui a pouco.';
@@ -11,7 +11,7 @@ export function PaginaOffline() {
   const aviso = useAvisoQuery().data;
   return (
     <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-6 px-4">
-      <FadeEntrada className="flex flex-col gap-4">
+      <FadeIn className="flex flex-col gap-4">
         <p className="flex items-center gap-2 text-small font-medium text-warn">
           <span aria-hidden className="size-2 rounded-full bg-warn" />
           Demo fora do ar
@@ -24,14 +24,14 @@ export function PaginaOffline() {
           </p>
         ) : null}
         <div className="flex flex-wrap items-center gap-3">
-          <Button variante="primario" onClick={() => void saude.refetch()} disabled={saude.isFetching}>
+          <Button variant="primary" onClick={() => void saude.refetch()} disabled={saude.isFetching}>
             {saude.isFetching ? 'Verificando…' : 'Tentar de novo'}
           </Button>
           <p role="status" className="text-small text-fg-muted">
             A página confere sozinha a cada poucos segundos.
           </p>
         </div>
-      </FadeEntrada>
+      </FadeIn>
     </main>
   );
 }

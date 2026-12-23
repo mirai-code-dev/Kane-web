@@ -6,6 +6,6 @@ export function AvisoDeConexao() {
   const { isRefetchError } = useSaudeQuery();
   if (!isRefetchError) return null;
   return (
-    <Alert tom="aviso">Sem conexão com o servidor. Os dados podem estar desatualizados; tentando reconectar.</Alert>
+    <Alert tone="warning">Sem conexão com o servidor. Os dados podem estar desatualizados; tentando reconectar.</Alert>
   );
 }

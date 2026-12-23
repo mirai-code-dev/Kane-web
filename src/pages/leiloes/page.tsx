@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router';
 import { ErrorAlert } from '@/components/alerts/error-alert';
-import { Button, EstadoVazio, FadeEntrada, ToggleButton } from '@mirai-code-dev/ui';
+import { Button, EmptyState, FadeIn, ToggleButton } from '@mirai-code-dev/ui';
 import { CartoesSkeleton } from '@/components/skeletons/cartoes-skeleton';
 import { useAgora } from '@/hooks/ui/use-agora';
 import { CartaoDeLeilao } from '@/pages/leiloes/cartao-de-leilao';
@@ -46,7 +46,7 @@ export default function LeiloesPage() {
         </div>
         <div role="group" aria-label="Filtrar por situação" className="flex gap-2">
           {STATUS.map((s) => (
-            <ToggleButton key={s.valor} compacto pressionado={status === s.valor} onClick={() => trocarStatus(s.valor)}>{s.rotulo}</ToggleButton>
+            <ToggleButton key={s.valor} compact pressed={status === s.valor} onClick={() => trocarStatus(s.valor)}>{s.rotulo}</ToggleButton>
           ))}
         </div>
       </div>
@@ -54,11 +54,11 @@ export default function LeiloesPage() {
       {leiloes.isError ? <ErrorAlert error={leiloes.error} /> : null}
       {leiloes.isPending ? <CartoesSkeleton /> : null}
       {leiloes.data ? (
-        <FadeEntrada key={`${status}/${page}`} className="flex flex-col gap-6">
+        <FadeIn key={`${status}/${page}`} className="flex flex-col gap-6">
           {visiveis.length === 0 ? (
-            <EstadoVazio titulo={VAZIO[status].titulo}>
+            <EmptyState title={VAZIO[status].titulo}>
               {VAZIO[status].dica}
-            </EstadoVazio>
+            </EmptyState>
           ) : (
             <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-4">
               {visiveis.map((a) => (
@@ -68,12 +68,12 @@ export default function LeiloesPage() {
           )}
           {leiloes.data.pagination.totalPages > 1 ? (
             <nav aria-label="Paginação" className="flex items-center justify-between text-small">
-              <Button compacto disabled={page <= 1} onClick={() => irPara(page - 1)}>Anterior</Button>
+              <Button compact disabled={page <= 1} onClick={() => irPara(page - 1)}>Anterior</Button>
               <span role="status" className="tabular-nums text-fg-muted">Página {leiloes.data.pagination.currentPage} de {Math.max(1, leiloes.data.pagination.totalPages)}</span>
-              <Button compacto disabled={page >= leiloes.data.pagination.totalPages} onClick={() => irPara(page + 1)}>Próxima</Button>
+              <Button compact disabled={page >= leiloes.data.pagination.totalPages} onClick={() => irPara(page + 1)}>Próxima</Button>
             </nav>
           ) : null}
-        </FadeEntrada>
+        </FadeIn>
       ) : null}
     </section>
   );

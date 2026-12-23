@@ -1,6 +1,6 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { AvisoDeConexao } from '@/components/status/aviso-de-conexao';
-import { classesDoBotao, cn, FadeEntrada } from '@mirai-code-dev/ui';
+import { buttonClasses, cn, FadeIn } from '@mirai-code-dev/ui';
 import { SaldoDaSessao } from '@/layout/saldo-da-sessao';
 
 export function AppLayout() {
@@ -15,7 +15,7 @@ export function AppLayout() {
         <nav className="flex items-center gap-3 sm:gap-6">
           <NavLink
             to="/como-funciona"
-            className={({ isActive }) => cn(classesDoBotao({ compacto: true }), 'whitespace-nowrap', isActive && 'border-primary')}
+            className={({ isActive }) => cn(buttonClasses({ compact: true }), 'whitespace-nowrap', isActive && 'border-primary')}
           >
             Como funciona
           </NavLink>
@@ -24,9 +24,9 @@ export function AppLayout() {
       </header>
       <AvisoDeConexao />
       <main className="flex-1">
-        <FadeEntrada key={pathname}>
+        <FadeIn key={pathname}>
           <Outlet />
-        </FadeEntrada>
+        </FadeIn>
       </main>
       <footer className="border-t border-border pt-4 text-small text-fg-muted">Feito por Mirai Code</footer>
     </div>

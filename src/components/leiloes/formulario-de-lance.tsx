@@ -66,10 +66,10 @@ export function FormularioDeLance({ auctionId, minimo, incremento, jaReservado }
   return (
     <form onSubmit={handleSubmit((lance) => dar.mutate(lance))} noValidate className="flex flex-col gap-3">
       <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
-        <Field rotulo="Seu lance" erro={formState.errors.amount?.message}>
-          {(campo) => <Input tamanho="grande" tabular inputMode="numeric" autoComplete="off" {...campo} {...register('amount')} />}
+        <Field label="Seu lance" error={formState.errors.amount?.message}>
+          {(campo) => <Input size="large" tabular inputMode="numeric" autoComplete="off" {...campo} {...register('amount')} />}
         </Field>
-        <Button type="submit" variante="primario" carregando={dar.isPending} rotuloCarregando="Enviando" className="self-end font-semibold">
+        <Button type="submit" variant="primary" loading={dar.isPending} loadingLabel="Enviando" className="self-end font-semibold">
           Dar lance
         </Button>
       </div>
@@ -78,17 +78,17 @@ export function FormularioDeLance({ auctionId, minimo, incremento, jaReservado }
         Lance automático
       </Checkbox>
       {automatico ? (
-        <Field rotulo="Até quanto cobrir" erro={formState.errors.maxAmount?.message}>
-          {(campo) => <Input tamanho="grande" tabular inputMode="numeric" autoComplete="off" {...campo} {...register('maxAmount')} />}
+        <Field label="Até quanto cobrir" error={formState.errors.maxAmount?.message}>
+          {(campo) => <Input size="large" tabular inputMode="numeric" autoComplete="off" {...campo} {...register('maxAmount')} />}
         </Field>
       ) : null}
 
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-small text-fg-muted">Dar agora</span>
-        <Button compacto disabled={dar.isPending} onClick={() => enviarAtalho(minimo)}>
+        <Button compact disabled={dar.isPending} onClick={() => enviarAtalho(minimo)}>
           Mínimo · {formatCreditos(minimo)}
         </Button>
-        <Button compacto disabled={dar.isPending} onClick={() => enviarAtalho(minimo + incremento)}>
+        <Button compact disabled={dar.isPending} onClick={() => enviarAtalho(minimo + incremento)}>
           +{formatCreditos(incremento)} · {formatCreditos(minimo + incremento)}
         </Button>
       </div>

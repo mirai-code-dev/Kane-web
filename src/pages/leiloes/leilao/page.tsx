@@ -7,7 +7,7 @@ import { FormularioDeLance } from '@/components/leiloes/formulario-de-lance';
 import { HistoricoDeLances } from '@/components/leiloes/historico-de-lances';
 import { IlustracaoCategoria } from '@/components/leiloes/ilustracao-categoria';
 import { PerguntasDoLeilao } from '@/components/leiloes/perguntas-do-leilao';
-import { Card, FadeEntrada } from '@mirai-code-dev/ui';
+import { Card, FadeIn } from '@mirai-code-dev/ui';
 import { LancesSkeleton, LeilaoSkeleton } from '@/components/skeletons/leilao-skeleton';
 import { useSalaDoLeilao } from '@/hooks/ui/use-sala-do-leilao';
 import { useLancesQuery, useLeilaoQuery } from '@/services/api/auctions';
@@ -40,7 +40,7 @@ export default function LeilaoPage() {
   const podeDarLance = !encerrado && !sou.criador;
 
   return (
-    <FadeEntrada className="flex flex-col gap-6">
+    <FadeIn className="flex flex-col gap-6">
       <Link to="/" className="text-small text-fg-muted hover:text-fg">← Leilões</Link>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
@@ -70,9 +70,9 @@ export default function LeilaoPage() {
               <div className="flex flex-col gap-1">
                 <span className="text-small text-fg-muted">{a.currentBidAmount === null ? 'Lance inicial' : 'Lance atual'}</span>
                 {/* key = valor: quando um lance chega, o número novo entra em fade em vez de trocar de repente */}
-                <FadeEntrada key={a.currentBidAmount ?? 'inicial'}>
+                <FadeIn key={a.currentBidAmount ?? 'inicial'}>
                   <span className="tabular-nums text-display font-semibold leading-none">{formatCreditos(a.currentBidAmount ?? a.startingPrice)}</span>
-                </FadeEntrada>
+                </FadeIn>
                 <span className="text-small text-fg-muted">{a.leaderDisplayName ? `Líder: ${a.leaderDisplayName}` : 'Sem lances ainda'}</span>
               </div>
               <Contagem endsAt={a.endsAt} encerrado={encerrado} />
@@ -122,7 +122,7 @@ export default function LeilaoPage() {
           {lances.data ? <HistoricoDeLances lances={lances.data} meuId={meuId} /> : lances.isPending ? <LancesSkeleton /> : null}
         </aside>
       </div>
-    </FadeEntrada>
+    </FadeIn>
   );
 }
 
