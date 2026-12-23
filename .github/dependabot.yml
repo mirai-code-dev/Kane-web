@@ -8,6 +8,10 @@ updates:
     groups:
       minor-e-patch:
         update-types: [minor, patch]
+    # O cliente SignalR acompanha a versão do runtime do back (10.x, .NET 10): a 11 só entra junto com a troca do runtime, por decisão.
+    ignore:
+      - dependency-name: "@microsoft/signalr"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directories: ["/", "/.github/actions/preparar"]
