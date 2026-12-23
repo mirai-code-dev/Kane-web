@@ -121,7 +121,7 @@ A imagem roda o nginx como usuário sem privilégio (`nginx-unprivileged`, porta
 
 ### Deploy
 
-Todo push em `main` que passa no CI roda o job `Publicar`: constrói com `VITE_API_URL` e publica no Cloudflare Workers (arquivos estáticos) com `wrangler deploy`. O `wrangler.jsonc` guarda o nome do Worker (`kane-web`), o domínio e o fallback de SPA, então links como `/leiloes/<id>` abrem depois de recarregar. Configuração única no GitHub (Settings → Environments → `producao`): os segredos `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` e a variável `KANE_API_URL` (a origem pública da API). Pull request nunca publica.
+Todo push em `main` que passa no CI roda o job `Publicar`: constrói com `VITE_API_URL` e publica no Cloudflare Workers (arquivos estáticos) com `wrangler deploy`. O `wrangler.jsonc` guarda o nome do Worker (`kane-web`), o domínio e o fallback de SPA, então links como `/leiloes/<id>` abrem depois de recarregar. Configuração única no GitHub (Settings → Environments → `prd`): os segredos `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` e a variável `KANE_API_URL` (a origem pública da API). Pull request nunca publica.
 
 ### Outra origem para a API
 

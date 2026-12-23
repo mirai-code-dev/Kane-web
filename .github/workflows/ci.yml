@@ -61,9 +61,9 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment: producao
+    environment: prd
     # Sem cancelar: um deploy pela metade deixaria o site num estado misto.
-    concurrency: { group: deploy-producao, cancel-in-progress: false }
+    concurrency: { group: deploy-prd, cancel-in-progress: false }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { path: kane-web }
@@ -75,7 +75,7 @@ jobs:
           VITE_API_URL: ${{ vars.KANE_API_URL }}
         # Sem a URL o app falaria com a própria origem e ficaria offline: melhor parar aqui do que publicar quebrado.
         run: |
-          test -n "$VITE_API_URL" || { echo "Defina a variável KANE_API_URL no ambiente producao."; exit 1; }
+          test -n "$VITE_API_URL" || { echo "Defina a variável KANE_API_URL no ambiente prd."; exit 1; }
           bun run build
       - name: Publicar
         working-directory: kane-web

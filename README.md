@@ -122,7 +122,7 @@ The image runs nginx as a non-root user (`nginx-unprivileged`, port 8080). `.git
 
 ### Deploy
 
-Every push to `main` that passes the CI runs the `Publicar` job: it builds with `VITE_API_URL` and publishes to Cloudflare Workers (static assets) with `wrangler deploy`. `wrangler.jsonc` holds the Worker name (`kane-web`), the custom domain and the single-page-app fallback, so deep links such as `/leiloes/<id>` open after a reload. One-time setup in GitHub (Settings → Environments → `producao`): the secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, and the variable `KANE_API_URL` (the API's public origin). Pull requests never publish.
+Every push to `main` that passes the CI runs the `Publicar` job: it builds with `VITE_API_URL` and publishes to Cloudflare Workers (static assets) with `wrangler deploy`. `wrangler.jsonc` holds the Worker name (`kane-web`), the custom domain and the single-page-app fallback, so deep links such as `/leiloes/<id>` open after a reload. One-time setup in GitHub (Settings → Environments → `prd`): the secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, and the variable `KANE_API_URL` (the API's public origin). Pull requests never publish.
 
 ### Another origin for the API
 
