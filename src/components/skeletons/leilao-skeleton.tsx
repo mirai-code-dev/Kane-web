@@ -1,4 +1,4 @@
-import { Bloco } from '@/components/primitives/bloco';
+import { Bloco } from '@mirai-code-dev/ui';
 
 export function LancesSkeleton() {
   return (

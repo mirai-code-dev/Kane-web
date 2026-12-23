@@ -1,6 +1,6 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { AvisoDeConexao } from '@/components/status/aviso-de-conexao';
-import { FadeEntrada } from '@/components/primitives/fade-entrada';
+import { FadeEntrada } from '@mirai-code-dev/ui';
 import { SaldoDaSessao } from '@/layout/saldo-da-sessao';
 
 export function AppLayout() {

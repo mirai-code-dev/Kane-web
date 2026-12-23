@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button } from '@/components/primitives/button';
+import { Button } from '@mirai-code-dev/ui';
 import { usePerguntarMutation, usePerguntasQuery } from '@/services/api/auctions';
 import { errorMessage } from '@/services/api/axios-client';
 import { formatHora } from '@/utils/format';

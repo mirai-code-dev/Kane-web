@@ -7,7 +7,7 @@ import { FormularioDeLance } from '@/components/leiloes/formulario-de-lance';
 import { HistoricoDeLances } from '@/components/leiloes/historico-de-lances';
 import { IlustracaoCategoria } from '@/components/leiloes/ilustracao-categoria';
 import { PerguntasDoLeilao } from '@/components/leiloes/perguntas-do-leilao';
-import { FadeEntrada } from '@/components/primitives/fade-entrada';
+import { FadeEntrada } from '@mirai-code-dev/ui';
 import { LancesSkeleton, LeilaoSkeleton } from '@/components/skeletons/leilao-skeleton';
 import { useSalaDoLeilao } from '@/hooks/ui/use-sala-do-leilao';
 import { useLancesQuery, useLeilaoQuery } from '@/services/api/auctions';

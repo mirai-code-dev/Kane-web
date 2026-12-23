@@ -19,13 +19,6 @@
   --default-transition-timing-function: ease-out;
 }
 
-@keyframes fade-rota {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-}
-
 html, body { overflow-x: clip; background: var(--color-bg); color: var(--color-fg); font-family: 'Barlow', system-ui, sans-serif; }
 table, svg text, .tabular { font-variant-numeric: tabular-nums; }
 :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }

@@ -1,5 +1,4 @@
-import { Button } from '@/components/primitives/button';
-import { FadeEntrada } from '@/components/primitives/fade-entrada';
+import { Button, FadeEntrada } from '@mirai-code-dev/ui';
 import { useAvisoQuery, useSaudeQuery } from '@/services/api/status';
 
 const MENSAGEM_PADRAO = 'O Kane é uma demonstração e o servidor fica desligado de vez em quando. Volte daqui a pouco.';

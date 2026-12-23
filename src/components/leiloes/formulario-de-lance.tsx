@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { Button } from '@/components/primitives/button';
+import { Button } from '@mirai-code-dev/ui';
 import { errorMessage } from '@/services/api/axios-client';
 import { useDarLanceMutation } from '@/services/api/auctions';
 import { useAuthStore } from '@/store/auth-store';

@@ -1,8 +1,6 @@
 import { useSearchParams } from 'react-router';
 import { ErrorAlert } from '@/components/alerts/error-alert';
-import { EstadoVazio } from '@/components/emptys/estado-vazio';
-import { Button } from '@/components/primitives/button';
-import { FadeEntrada } from '@/components/primitives/fade-entrada';
+import { Button, EstadoVazio, FadeEntrada } from '@mirai-code-dev/ui';
 import { CartoesSkeleton } from '@/components/skeletons/cartoes-skeleton';
 import { useAgora } from '@/hooks/ui/use-agora';
 import { CartaoDeLeilao } from '@/pages/leiloes/cartao-de-leilao';
