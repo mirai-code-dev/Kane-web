@@ -103,7 +103,7 @@ Precisa da API do Kane (veja o README do repositório do back) em `http://127.0.
 
 ```bash
 bun install
-bun run dev                                  # http://localhost:5173; o proxy do Vite leva /api e /hubs para a API
+bun run dev                                  # http://localhost:5173; o proxy do Vite leva /api, /hubs e /health para a API
 KANE_API=http://127.0.0.1:5300 bun run dev   # outra porta da API
 ```
 
@@ -115,6 +115,10 @@ bun run typecheck && bun run lint && bun run test && bun run build
 
 O `Dockerfile` constrói o app e o serve com nginx, que também leva `/api` e `/hubs` (com WebSocket) até a API. O `compose.full.yaml` do repositório do back sobe tudo. O pacote de UI privado entra como contexto de build nomeado (`mirai-ui`), é construído do fonte e ligado com `bun link`, então nada dele é publicado. O nginx registra só o caminho, porque o token do SignalR viaja na query.
 
-A CI baixa o `mirai-code-ui` com o segredo `UI_REPO_TOKEN` (token fine-grained com leitura só nesse repositório) e roda typecheck, lint, testes e build.
+A CI baixa o `mirai-code-ui` com o segredo `UI_REPO_TOKEN` (token fine-grained com leitura só nesse repositório) e roda três jobs em paralelo (tipos e lint, testes, build) que dividem uma action composta (`.github/actions/preparar`) para construir e ligar o pacote de UI.
+
+### Quando o demo está desligado
+
+O back-end do demo nem sempre está no ar. Antes de montar o roteador, o app consulta `/health` a cada 15 s: sem resposta, mostra uma página "offline"; se a API cair com uma tela aberta, a tela fica e ganha um aviso de reconexão. Para explicar um desligamento planejado, edite `public/status.json` (`{ "mensagem": "...", "retorno": "2026-12-24T12:00:00-03:00" }`); ele é lido em tempo de execução, sem rebuild. O proxy na frente (nginx, Vite) precisa repassar `/health`; sem isso o fallback da SPA responde `200` e a API pareceria viva.
 
 Feito por [Mirai Code](https://github.com/mirai-code-dev).

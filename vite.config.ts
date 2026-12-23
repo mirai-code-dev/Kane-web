@@ -10,6 +10,6 @@ const API = process.env.KANE_API ?? 'http://127.0.0.1:5200';
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
-  server: { proxy: { '/api': API, '/hubs': { target: API, ws: true } } },
+  server: { proxy: { '/api': API, '/health': API, '/hubs': { target: API, ws: true } } },
   test: { environment: 'jsdom', globals: true, setupFiles: ['./vitest.setup.ts'] },
 });

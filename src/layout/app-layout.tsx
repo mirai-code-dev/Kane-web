@@ -1,4 +1,5 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
+import { AvisoDeConexao } from '@/components/status/aviso-de-conexao';
 import { FadeEntrada } from '@/components/primitives/fade-entrada';
 import { SaldoDaSessao } from '@/layout/saldo-da-sessao';
 
@@ -26,6 +27,7 @@ export function AppLayout() {
           <SaldoDaSessao />
         </nav>
       </header>
+      <AvisoDeConexao />
       <main className="flex-1">
         <FadeEntrada key={pathname}>
           <Outlet />

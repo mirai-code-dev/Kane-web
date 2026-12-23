@@ -104,7 +104,7 @@ It needs the Kane API (see the back-end repository's README) at `http://127.0.0.
 
 ```bash
 bun install
-bun run dev                                  # http://localhost:5173; the Vite proxy sends /api and /hubs to the API
+bun run dev                                  # http://localhost:5173; the Vite proxy sends /api, /hubs and /health to the API
 KANE_API=http://127.0.0.1:5300 bun run dev   # another API port
 ```
 
@@ -116,6 +116,10 @@ bun run typecheck && bun run lint && bun run test && bun run build
 
 The `Dockerfile` builds the app and serves it with nginx, which also proxies `/api` and `/hubs` (with WebSocket) to the API. `compose.full.yaml` in the back-end repository starts everything. The private UI package comes in as a named build context (`mirai-ui`), is built from source and linked with `bun link`, so nothing of it is published. nginx logs only the path, because the SignalR token travels in the query string.
 
-The CI checks out `mirai-code-ui` with the `UI_REPO_TOKEN` secret (a fine-grained token with read access to that repository only) and runs typecheck, lint, tests and build.
+The CI checks out `mirai-code-ui` with the `UI_REPO_TOKEN` secret (a fine-grained token with read access to that repository only) and runs three parallel jobs (typecheck and lint, tests, build) that share a composite action (`.github/actions/preparar`) to build and link the UI package.
+
+### When the demo is off
+
+The demo back end is not always up. Before mounting the router, the app polls `/health` every 15 s: without an answer it shows an "offline" page, and if the API drops while a screen is open it keeps the screen and adds a reconnecting notice. To explain a planned shutdown, edit `public/status.json` (`{ "mensagem": "...", "retorno": "2026-12-24T12:00:00-03:00" }`); it is read at run time, so it does not need a rebuild. The proxy in front (nginx, Vite) must forward `/health`, otherwise the SPA fallback answers `200` and the API would look alive.
 
 Made by [Mirai Code](https://github.com/mirai-code-dev).
