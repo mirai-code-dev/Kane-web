@@ -1,23 +1,55 @@
-name: ci
+name: CI
+
 on:
   push: { branches: [main] }
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  check:
+  qualidade:
+    name: Tipos e lint
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with: { path: kane-web }
-      # O @mirai-code-dev/ui é privado: UI_REPO_TOKEN é um token fine-grained com leitura de conteúdo só no mirai-code-ui.
+      - uses: ./kane-web/.github/actions/preparar
+        with: { ui-token: "${{ secrets.UI_REPO_TOKEN }}" }
+      - name: Tipos
+        working-directory: kane-web
+        run: bun run typecheck
+      - name: Lint
+        working-directory: kane-web
+        run: bun run lint
+
+  testes:
+    name: Testes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
       - uses: actions/checkout@v4
-        with:
-          repository: mirai-code-dev/mirai-code-ui
-          token: ${{ secrets.UI_REPO_TOKEN }}
-          path: mirai-code-ui
-      - uses: oven-sh/setup-bun@v2
-      - name: Construir e ligar o ui
-        working-directory: mirai-code-ui
-        run: bun install --frozen-lockfile && bun run build && bun link
-      - working-directory: kane-web
-        run: bun install --frozen-lockfile && bun run typecheck && bun run lint && bun run test && bun run build
+        with: { path: kane-web }
+      - uses: ./kane-web/.github/actions/preparar
+        with: { ui-token: "${{ secrets.UI_REPO_TOKEN }}" }
+      - name: Testes
+        working-directory: kane-web
+        run: bun run test
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: kane-web }
+      - uses: ./kane-web/.github/actions/preparar
+        with: { ui-token: "${{ secrets.UI_REPO_TOKEN }}" }
+      - name: Build
+        working-directory: kane-web
+        run: bun run build

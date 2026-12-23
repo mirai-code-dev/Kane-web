@@ -1,0 +1,25 @@
+name: Preparar
+description: Baixa e constrói o @mirai-code-dev/ui (privado), liga com bun link e instala o kane-web.
+
+inputs:
+  ui-token:
+    description: Token fine-grained com leitura de conteúdo só no mirai-code-ui.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v4
+      with:
+        repository: mirai-code-dev/mirai-code-ui
+        token: ${{ inputs.ui-token }}
+        path: mirai-code-ui
+    - uses: oven-sh/setup-bun@v2
+    - name: Construir e ligar o ui
+      shell: bash
+      working-directory: mirai-code-ui
+      run: bun install --frozen-lockfile && bun run build && bun link
+    - name: Instalar o kane-web
+      shell: bash
+      working-directory: kane-web
+      run: bun install --frozen-lockfile
