@@ -119,6 +119,10 @@ A CI baixa o `mirai-code-ui` com o segredo `UI_REPO_TOKEN` (token fine-grained c
 
 A imagem roda o nginx como usuário sem privilégio (`nginx-unprivileged`, porta 8080). O `.github/workflows/seguranca.yml` roda toda semana e a cada push e pull request: `bun audit`, SAST com Semgrep (regras do OWASP Top 10, TypeScript e React), Trivy (dependências, segredos, Dockerfile) e gitleaks sobre o histórico. As ferramentas rodam como imagens de contêiner fixadas por digest e toda action é fixada por SHA de commit; o Dependabot as mantém em dia.
 
+### Deploy
+
+Todo push em `main` que passa no CI roda o job `Publicar`: constrói com `VITE_API_URL` e publica no Cloudflare Workers (arquivos estáticos) com `wrangler deploy`. O `wrangler.jsonc` guarda o nome do Worker (`kane-web`), o domínio e o fallback de SPA, então links como `/leiloes/<id>` abrem depois de recarregar. Configuração única no GitHub (Settings → Environments → `producao`): os segredos `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` e a variável `KANE_API_URL` (a origem pública da API). Pull request nunca publica.
+
 ### Outra origem para a API
 
 Por padrão o app fala com a mesma origem (o proxy do Vite em desenvolvimento, o nginx na imagem). Com o front no Cloudflare Pages, defina `VITE_API_URL` no build (por exemplo `VITE_API_URL=https://kane-api.miraicode.dev bun run build`; vazio ou ausente é a mesma origem); a API precisa então listar a origem do front em `Cors:AllowedOrigins`. O `/status.json` continua na origem da própria página.
