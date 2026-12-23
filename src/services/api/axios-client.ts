@@ -1,9 +1,10 @@
 import axios, { AxiosError } from 'axios';
+import { API_URL } from '@/lib/api-url';
 import { useAuthStore } from '@/store/auth-store';
 import { ajustarRelogio } from '@/utils/server-clock';
 
-// Mesma origem: em dev o proxy do Vite leva /api para a Api; em produção, o proxy reverso.
-export const http = axios.create({ baseURL: '/api' });
+// Sem VITE_API_URL é a mesma origem: em dev o proxy do Vite leva /api para a Api; em produção, o proxy reverso.
+export const http = axios.create({ baseURL: `${API_URL}/api` });
 
 http.interceptors.request.use((config) => {
   const token = useAuthStore.getState().session?.token;

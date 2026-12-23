@@ -1,4 +1,5 @@
 import { HubConnection, HubConnectionBuilder, HubConnectionState, LogLevel } from '@microsoft/signalr';
+import { API_URL } from '@/lib/api-url';
 import { queryClient } from '@/lib/query-client';
 import { useAuthStore } from '@/store/auth-store';
 import {
@@ -11,7 +12,8 @@ const salas = new Set<string>();
 
 function criar() {
   const c = new HubConnectionBuilder()
-    .withUrl('/hubs/auctions', { accessTokenFactory: () => useAuthStore.getState().session?.token ?? '' })
+    // Sem cookie: o token vai em header/query, então o CORS da Api não precisa de credenciais.
+    .withUrl(`${API_URL}/hubs/auctions`, { accessTokenFactory: () => useAuthStore.getState().session?.token ?? '', withCredentials: false })
     .withAutomaticReconnect()
     .configureLogging(LogLevel.Warning)
     .build();
