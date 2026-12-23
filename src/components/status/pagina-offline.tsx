@@ -12,14 +12,14 @@ export function PaginaOffline() {
   return (
     <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-6 px-4">
       <FadeEntrada className="flex flex-col gap-4">
-        <p className="flex items-center gap-2 text-sm font-medium text-warn">
+        <p className="flex items-center gap-2 text-small font-medium text-warn">
           <span aria-hidden className="size-2 rounded-full bg-warn" />
           Demo fora do ar
         </p>
-        <h1 className="text-3xl font-semibold tracking-tight text-balance">Kane está descansando</h1>
+        <h1 className="text-h2 font-semibold tracking-tight text-balance">Kane está descansando</h1>
         <p className="text-fg-muted">{aviso?.mensagem ?? MENSAGEM_PADRAO}</p>
         {aviso?.retorno ? (
-          <p className="tabular text-sm">
+          <p className="tabular-nums text-small">
             Previsão de volta: <strong>{formatRetorno(aviso.retorno)}</strong>
           </p>
         ) : null}
@@ -27,7 +27,7 @@ export function PaginaOffline() {
           <Button variante="primario" onClick={() => void saude.refetch()} disabled={saude.isFetching}>
             {saude.isFetching ? 'Verificando…' : 'Tentar de novo'}
           </Button>
-          <p role="status" className="text-sm text-fg-muted">
+          <p role="status" className="text-small text-fg-muted">
             A página confere sozinha a cada poucos segundos.
           </p>
         </div>

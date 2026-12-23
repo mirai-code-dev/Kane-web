@@ -2,8 +2,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { Button } from '@mirai-code-dev/ui';
-import { errorMessage } from '@/services/api/axios-client';
+import { Button, Checkbox, Field, Input } from '@mirai-code-dev/ui';
+import { ErrorAlert } from '@/components/alerts/error-alert';
 import { useDarLanceMutation } from '@/services/api/auctions';
 import { useAuthStore } from '@/store/auth-store';
 import { formatCreditos } from '@/utils/format';
@@ -63,48 +63,28 @@ export function FormularioDeLance({ auctionId, minimo, incremento, jaReservado }
     if (!ligado) setValue('maxAmount', '');
   };
 
-  const erro = formState.errors.amount?.message ?? formState.errors.maxAmount?.message ?? (dar.isError ? errorMessage(dar.error) : null);
-
   return (
     <form onSubmit={handleSubmit((lance) => dar.mutate(lance))} noValidate className="flex flex-col gap-3">
       <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
-        <div className="flex min-w-0 flex-col gap-1">
-          <label htmlFor="lance" className="text-sm text-fg-muted">Seu lance</label>
-          <input
-            id="lance"
-            inputMode="numeric"
-            autoComplete="off"
-            aria-invalid={erro ? true : undefined}
-            aria-describedby="lance-ajuda"
-            className="tabular min-w-0 rounded-md border border-border bg-bg px-3 py-2.5 text-xl font-semibold aria-[invalid=true]:border-error"
-            {...register('amount')}
-          />
-        </div>
-        <Button type="submit" variante="primario" disabled={dar.isPending} className="self-end font-semibold">
-          {dar.isPending ? 'Enviando' : 'Dar lance'}
+        <Field rotulo="Seu lance" erro={formState.errors.amount?.message}>
+          {(campo) => <Input tamanho="grande" tabular inputMode="numeric" autoComplete="off" {...campo} {...register('amount')} />}
+        </Field>
+        <Button type="submit" variante="primario" carregando={dar.isPending} rotuloCarregando="Enviando" className="self-end font-semibold">
+          Dar lance
         </Button>
       </div>
 
-      <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={automatico} onChange={(e) => alternarAutomatico(e.target.checked)} className="size-4 accent-primary-fill" />
+      <Checkbox checked={automatico} onChange={(e) => alternarAutomatico(e.target.checked)}>
         Lance automático
-      </label>
+      </Checkbox>
       {automatico ? (
-        <div className="flex flex-col gap-1">
-          <label htmlFor="teto" className="text-sm text-fg-muted">Até quanto cobrir</label>
-          <input
-            id="teto"
-            inputMode="numeric"
-            autoComplete="off"
-            aria-describedby="lance-ajuda"
-            className="tabular min-w-0 rounded-md border border-border bg-bg px-3 py-2 text-lg font-semibold aria-[invalid=true]:border-error"
-            {...register('maxAmount')}
-          />
-        </div>
+        <Field rotulo="Até quanto cobrir" erro={formState.errors.maxAmount?.message}>
+          {(campo) => <Input tamanho="grande" tabular inputMode="numeric" autoComplete="off" {...campo} {...register('maxAmount')} />}
+        </Field>
       ) : null}
 
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-sm text-fg-muted">Dar agora</span>
+        <span className="text-small text-fg-muted">Dar agora</span>
         <Button compacto disabled={dar.isPending} onClick={() => enviarAtalho(minimo)}>
           Mínimo · {formatCreditos(minimo)}
         </Button>
@@ -113,11 +93,11 @@ export function FormularioDeLance({ auctionId, minimo, incremento, jaReservado }
         </Button>
       </div>
 
-      <p id="lance-ajuda" role={erro ? 'alert' : undefined} className={`text-sm ${erro ? 'text-error' : 'text-fg-muted'}`}>
-        {erro ??
-          (automatico
-            ? `Saldo livre: ${formatCreditos(disponivel)}. O teto fica reservado enquanto você lidera; se ninguém chegar nele, a sobra volta no fim.`
-            : `Saldo livre: ${formatCreditos(disponivel)}. O valor do lance fica reservado enquanto você lidera.`)}
+      {dar.isError ? <ErrorAlert error={dar.error} /> : null}
+      <p className="text-small text-fg-muted">
+        {automatico
+          ? `Saldo livre: ${formatCreditos(disponivel)}. O teto fica reservado enquanto você lidera; se ninguém chegar nele, a sobra volta no fim.`
+          : `Saldo livre: ${formatCreditos(disponivel)}. O valor do lance fica reservado enquanto você lidera.`}
       </p>
     </form>
   );

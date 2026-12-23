@@ -50,7 +50,7 @@ export function AvisosDoLeilao({ leilao, meuId }: AvisosDoLeilaoProps) {
   return (
     <div role="status" className="flex flex-col gap-2">
       {avisos.map((a) => (
-        <p key={a.titulo} className={`border-l-2 bg-bg px-3 py-2 text-sm motion-safe:animate-[fade-rota_250ms_ease-out_backwards] ${borda[a.tom]}`}>
+        <p key={a.titulo} className={`border-l-2 bg-bg px-3 py-2 text-small motion-safe:animate-entrada ${borda[a.tom]}`}>
           <strong className={`font-semibold ${titulo[a.tom]}`}>{a.titulo}</strong> <span className="text-fg-muted">{a.texto}</span>
         </p>
       ))}

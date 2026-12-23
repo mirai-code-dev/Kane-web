@@ -14,12 +14,12 @@ export function Contagem({ endsAt, encerrado }: ContagemProps) {
 
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-sm text-fg-muted">{acabou ? 'Situação' : 'Termina em'}</span>
-      <span className={`tabular text-5xl font-semibold leading-none motion-safe:transition-colors ${tom.classe}`}>
+      <span className="text-small text-fg-muted">{acabou ? 'Situação' : 'Termina em'}</span>
+      <span className={`tabular-nums text-metric font-semibold leading-none motion-safe:transition-colors ${tom.classe}`}>
         {acabou ? 'Encerrado' : formatRelogio(restante)}
       </span>
       {/* anunciado aos leitores de tela só quando o rótulo muda, não a cada segundo */}
-      <span role="status" className="min-h-5 text-sm text-fg-muted">{acabou ? '' : tom.rotulo}</span>
+      <span role="status" className="min-h-5 text-small text-fg-muted">{acabou ? '' : tom.rotulo}</span>
     </div>
   );
 }

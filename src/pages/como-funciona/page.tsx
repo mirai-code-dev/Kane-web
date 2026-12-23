@@ -37,7 +37,7 @@ const SECOES: Secao[] = [
           Um lance pode levar um teto. Se um rival der um lance abaixo dele, o sistema cobre por você, só o necessário. O que fica
           reservado é o teto, e no fim você paga o preço final: a sobra volta ao saldo.
         </p>
-        <table className="tabular w-full max-w-md text-sm">
+        <table className="tabular-nums w-full max-w-md text-small">
           <caption className="pb-2 text-left text-fg-muted">Exemplo, com incremento mínimo de 10</caption>
           <thead className="text-left text-fg-muted">
             <tr>
@@ -122,7 +122,7 @@ export default function ComoFuncionaPage() {
   return (
     <article className="flex flex-col gap-10">
       <header className="flex max-w-prose flex-col gap-2">
-        <h1 className="text-3xl font-semibold">Como funciona</h1>
+        <h1 className="text-h2 font-semibold">Como funciona</h1>
         <p className="text-fg-muted">
           O Kane é uma demonstração de leilão em tempo real. Esta página explica as regras e o motivo de cada decisão.{' '}
           <Link to="/" className="text-primary underline">Ver os leilões</Link>
@@ -131,7 +131,7 @@ export default function ComoFuncionaPage() {
       <div className="flex flex-col divide-y divide-border">
         {SECOES.map((s) => (
           <section key={s.id} aria-labelledby={s.id} className="grid gap-3 py-6 first:pt-0 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-8">
-            <h2 id={s.id} className="text-lg font-semibold">{s.titulo}</h2>
+            <h2 id={s.id} className="text-lead font-semibold">{s.titulo}</h2>
             <div className="flex max-w-prose flex-col gap-3">{s.children}</div>
           </section>
         ))}

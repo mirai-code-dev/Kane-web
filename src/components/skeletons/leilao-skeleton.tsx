@@ -1,4 +1,4 @@
-import { Bloco } from '@mirai-code-dev/ui';
+import { Bloco, Card } from '@mirai-code-dev/ui';
 
 export function LancesSkeleton() {
   return (
@@ -16,13 +16,13 @@ export function LeilaoSkeleton() {
           <Bloco className="h-10 w-2/3" />
           <Bloco className="h-4 w-40" />
         </div>
-        <div className="flex flex-col gap-6 rounded-lg border border-border bg-surface p-6">
+        <Card className="flex flex-col gap-6 p-6">
           <div className="flex items-end justify-between">
             <Bloco className="h-16 w-40" />
             <Bloco className="h-12 w-36" />
           </div>
           <Bloco className="h-12 w-full" />
-        </div>
+        </Card>
       </div>
       <div className="flex flex-col gap-3">
         <Bloco className="h-6 w-20" />

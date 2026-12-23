@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Button } from '@mirai-code-dev/ui';
+import { Button, Input } from '@mirai-code-dev/ui';
+import { ErrorAlert } from '@/components/alerts/error-alert';
 import { usePerguntarMutation, usePerguntasQuery } from '@/services/api/auctions';
-import { errorMessage } from '@/services/api/axios-client';
 import { formatHora } from '@/utils/format';
 
 const LIMITE = 300;
@@ -25,32 +25,32 @@ export function PerguntasDoLeilao({ auctionId, podePerguntar }: PerguntasDoLeila
 
   return (
     <section aria-labelledby="perguntas" className="flex flex-col gap-3">
-      <h2 id="perguntas" className="text-lg font-semibold">Perguntas ao vendedor</h2>
+      <h2 id="perguntas" className="text-lead font-semibold">Perguntas ao vendedor</h2>
 
       {podePerguntar ? (
         <form onSubmit={enviar} className="flex flex-col gap-2 sm:flex-row">
           <label htmlFor="pergunta" className="sr-only">Sua pergunta</label>
-          <input
+          <Input
             id="pergunta"
             value={texto}
             maxLength={LIMITE}
             autoComplete="off"
             placeholder="Pergunte sobre o item"
             onChange={(e) => setTexto(e.target.value)}
-            className="min-w-0 flex-1 rounded-md border border-border bg-bg px-3 py-2"
+            className="flex-1"
           />
           <Button type="submit" disabled={perguntar.isPending || texto.trim() === ''}>Perguntar</Button>
         </form>
       ) : null}
-      {perguntar.isError ? <p role="alert" className="text-sm text-error">{errorMessage(perguntar.error)}</p> : null}
+      {perguntar.isError ? <ErrorAlert error={perguntar.error} /> : null}
 
-      {perguntas.data?.length === 0 ? <p className="text-sm text-fg-muted">Ninguém perguntou ainda.</p> : null}
+      {perguntas.data?.length === 0 ? <p className="text-small text-fg-muted">Ninguém perguntou ainda.</p> : null}
       <ul className="flex flex-col divide-y divide-border">
         {perguntas.data?.map((p) => (
-          <li key={p.id} className="flex flex-col gap-1 py-3 first:pt-0 motion-safe:animate-[fade-rota_250ms_ease-out_backwards]">
-            <p className="text-sm">
+          <li key={p.id} className="flex flex-col gap-1 py-3 first:pt-0 motion-safe:animate-entrada">
+            <p className="text-small">
               <span className="font-medium">{p.askerDisplayName}</span>
-              <span className="tabular text-fg-muted"> · {formatHora(p.createdAt)}</span>
+              <span className="tabular-nums text-fg-muted"> · {formatHora(p.createdAt)}</span>
             </p>
             <p className="[overflow-wrap:anywhere]">{p.text}</p>
             {p.answer ? (
@@ -58,7 +58,7 @@ export function PerguntasDoLeilao({ auctionId, podePerguntar }: PerguntasDoLeila
                 <span className="text-fg">Vendedor</span> · {p.answer}
               </p>
             ) : (
-              <p className="text-sm text-fg-muted">Sem resposta ainda</p>
+              <p className="text-small text-fg-muted">Sem resposta ainda</p>
             )}
           </li>
         ))}

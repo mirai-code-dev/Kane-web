@@ -11,7 +11,7 @@ export function PortaDaApi({ children }: PortaDaApiProps) {
   // Sem dado, cada nova tentativa volta o status para `pending`; contar as falhas evita a página piscar entre as conferências.
   if (saude.errorUpdateCount > 0) return <PaginaOffline />;
   return (
-    <p role="status" className="grid min-h-dvh place-items-center text-sm text-fg-muted">
+    <p role="status" className="grid min-h-dvh place-items-center text-small text-fg-muted">
       Conectando ao servidor…
     </p>
   );

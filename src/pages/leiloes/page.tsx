@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router';
 import { ErrorAlert } from '@/components/alerts/error-alert';
-import { Button, EstadoVazio, FadeEntrada } from '@mirai-code-dev/ui';
+import { Button, EstadoVazio, FadeEntrada, ToggleButton } from '@mirai-code-dev/ui';
 import { CartoesSkeleton } from '@/components/skeletons/cartoes-skeleton';
 import { useAgora } from '@/hooks/ui/use-agora';
 import { CartaoDeLeilao } from '@/pages/leiloes/cartao-de-leilao';
@@ -41,12 +41,12 @@ export default function LeiloesPage() {
     <section className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <h1 className="text-3xl font-semibold">Leilões</h1>
-          <p className="text-sm text-fg-muted">Escolha um e dê seu lance. Você começa com 10.000 créditos.</p>
+          <h1 className="text-h2 font-semibold">Leilões</h1>
+          <p className="text-small text-fg-muted">Escolha um e dê seu lance. Você começa com 10.000 créditos.</p>
         </div>
         <div role="group" aria-label="Filtrar por situação" className="flex gap-2">
           {STATUS.map((s) => (
-            <Button key={s.valor} compacto aria-pressed={status === s.valor} onClick={() => trocarStatus(s.valor)}>{s.rotulo}</Button>
+            <ToggleButton key={s.valor} compacto pressionado={status === s.valor} onClick={() => trocarStatus(s.valor)}>{s.rotulo}</ToggleButton>
           ))}
         </div>
       </div>
@@ -67,9 +67,9 @@ export default function LeiloesPage() {
             </ul>
           )}
           {leiloes.data.pagination.totalPages > 1 ? (
-            <nav aria-label="Paginação" className="flex items-center justify-between text-sm">
+            <nav aria-label="Paginação" className="flex items-center justify-between text-small">
               <Button compacto disabled={page <= 1} onClick={() => irPara(page - 1)}>Anterior</Button>
-              <span role="status" className="tabular text-fg-muted">Página {leiloes.data.pagination.currentPage} de {Math.max(1, leiloes.data.pagination.totalPages)}</span>
+              <span role="status" className="tabular-nums text-fg-muted">Página {leiloes.data.pagination.currentPage} de {Math.max(1, leiloes.data.pagination.totalPages)}</span>
               <Button compacto disabled={page >= leiloes.data.pagination.totalPages} onClick={() => irPara(page + 1)}>Próxima</Button>
             </nav>
           ) : null}
