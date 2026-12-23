@@ -17,13 +17,13 @@ export function HistoricoDeLances({ lances, meuId }: HistoricoDeLancesProps) {
             <p className="truncate text-small">
               {l.displayName}
               {l.participantId === meuId ? <span className="ml-2 text-fg-muted">(você)</span> : null}
-              {l.isAuto ? <span className="ml-2 text-caption text-fg-muted">automático</span> : null}
+              {l.isAuto ? <span className="ml-2 text-small text-fg-muted">automático</span> : null}
             </p>
-            <p className="tabular-nums text-caption text-fg-muted">{formatHora(l.placedAt)}</p>
+            <p className="tabular-nums text-small text-fg-muted">{formatHora(l.placedAt)}</p>
           </div>
           <div className="flex flex-col items-end">
             <span className={`tabular-nums font-semibold ${i === 0 ? 'text-ok' : ''}`}>{formatCreditos(l.amount)}</span>
-            {i === 0 ? <span className="text-caption text-ok">lidera</span> : null}
+            {i === 0 ? <span className="text-small text-ok">lidera</span> : null}
           </div>
         </li>
       ))}

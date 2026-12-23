@@ -85,7 +85,7 @@ export function CurvaDeLances({ lances, encerradoEm }: CurvaDeLancesProps) {
       </svg>
       {ativo ? (
         <p
-          className="pointer-events-none absolute top-0 -translate-x-1/2 rounded-md border border-border bg-surface-raised px-2 py-1 text-caption"
+          className="pointer-events-none absolute top-0 -translate-x-1/2 rounded-md border border-border bg-surface-raised px-2 py-1 text-small"
           style={{ left: `${Math.min(80, Math.max(20, (x(ativo.t) / L) * 100))}%` }}
         >
           <span className="tabular-nums font-semibold">{formatCreditos(ativo.amount)}</span> · {ativo.displayName}

@@ -129,7 +129,7 @@ export default function LeilaoPage() {
 function Campo({ rotulo, valor }: { rotulo: string; valor: string }) {
   return (
     <div className="flex flex-col">
-      <dt className="text-caption text-fg-muted">{rotulo}</dt>
+      <dt className="text-small text-fg-muted">{rotulo}</dt>
       <dd className="tabular-nums font-medium">{valor}</dd>
     </div>
   );

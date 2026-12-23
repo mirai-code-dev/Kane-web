@@ -35,12 +35,12 @@ export function CartaoDeLeilao({ leilao }: CartaoDeLeilaoProps) {
         </div>
         <div className="flex items-end justify-between gap-3">
           <div className="flex flex-col">
-            <span className="text-caption text-fg-muted">{leilao.currentBidAmount === null ? 'Lance inicial' : 'Lance atual'}</span>
+            <span className="text-small text-fg-muted">{leilao.currentBidAmount === null ? 'Lance inicial' : 'Lance atual'}</span>
             <span className="tabular-nums text-h2 font-semibold leading-none">{formatCreditos(leilao.currentBidAmount ?? leilao.startingPrice)}</span>
           </div>
           <div className="flex flex-col items-end text-right">
             <span className={`tabular-nums text-body ${aberto ? tom.classe : 'text-fg-muted'}`}>{aberto ? formatRestante(restante) : 'Encerrado'}</span>
-            <span className="min-h-4 text-caption text-fg-muted">{papel ?? (aberto ? tom.rotulo : null)}</span>
+            <span className="min-h-4 text-small text-fg-muted">{papel ?? (aberto ? tom.rotulo : null)}</span>
           </div>
         </div>
       </div>
