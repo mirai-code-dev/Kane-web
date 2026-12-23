@@ -1,0 +1,10 @@
+{
+  "name": "kane-web",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [{ "pattern": "kane.miraicode.dev", "custom_domain": true }],
+  "workers_dev": false
+}
