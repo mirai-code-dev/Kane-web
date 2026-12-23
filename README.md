@@ -118,6 +118,12 @@ The `Dockerfile` builds the app and serves it with nginx, which also proxies `/a
 
 The CI checks out `mirai-code-ui` with the `UI_REPO_TOKEN` secret (a fine-grained token with read access to that repository only) and runs three parallel jobs (typecheck and lint, tests, build) that share a composite action (`.github/actions/preparar`) to build and link the UI package.
 
+The image runs nginx as a non-root user (`nginx-unprivileged`, port 8080). `.github/workflows/seguranca.yml` runs weekly and on every push and pull request: `bun audit`, SAST with Semgrep (OWASP Top 10, TypeScript and React rules), Trivy (dependencies, secrets, Dockerfile) and gitleaks over the history. The tools run as container images pinned by digest and every action is pinned by commit SHA; Dependabot keeps them current.
+
+### Another origin for the API
+
+By default the app talks to the same origin (the Vite proxy in development, nginx in the image). With the front on Cloudflare Pages, set `VITE_API_URL` at build time (for example `VITE_API_URL=https://kane-api.miraicode.dev bun run build`; empty or absent means same origin); the API must then list the front's origin in `Cors:AllowedOrigins`. The `/status.json` file stays on the page's own origin.
+
 ### When the demo is off
 
 The demo back end is not always up. Before mounting the router, the app polls `/health` every 15 s: without an answer it shows an "offline" page, and if the API drops while a screen is open it keeps the screen and adds a reconnecting notice. To explain a planned shutdown, edit `public/status.json` (`{ "mensagem": "...", "retorno": "2026-12-24T12:00:00-03:00" }`); it is read at run time, so it does not need a rebuild. The proxy in front (nginx, Vite) must forward `/health`, otherwise the SPA fallback answers `200` and the API would look alive.
