@@ -1,6 +1,7 @@
 import { useSearchParams } from 'react-router';
 import { ErrorAlert } from '@/components/alerts/error-alert';
 import { Button, EmptyState, FadeIn, ToggleButton } from '@mirai-code-dev/ui';
+import { CriarLeilaoDialog } from '@/components/leiloes/criar-leilao-dialog';
 import { CartoesSkeleton } from '@/components/skeletons/cartoes-skeleton';
 import { useAgora } from '@/hooks/ui/use-agora';
 import { CartaoDeLeilao } from '@/pages/leiloes/cartao-de-leilao';
@@ -44,10 +45,13 @@ export default function LeiloesPage() {
           <h1 className="text-h2 font-semibold">Leilões</h1>
           <p className="text-small text-fg-muted">Escolha um e dê seu lance. Você começa com 10.000 créditos.</p>
         </div>
-        <div role="group" aria-label="Filtrar por situação" className="flex gap-2">
-          {STATUS.map((s) => (
-            <ToggleButton key={s.valor} compact pressed={status === s.valor} onClick={() => trocarStatus(s.valor)}>{s.rotulo}</ToggleButton>
-          ))}
+        <div className="flex flex-wrap items-center gap-2">
+          <div role="group" aria-label="Filtrar por situação" className="flex gap-2">
+            {STATUS.map((s) => (
+              <ToggleButton key={s.valor} compact pressed={status === s.valor} onClick={() => trocarStatus(s.valor)}>{s.rotulo}</ToggleButton>
+            ))}
+          </div>
+          <CriarLeilaoDialog />
         </div>
       </div>
 

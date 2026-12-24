@@ -40,6 +40,19 @@ export type AuctionDetail = AuctionSummary & {
 
 export type BidItem = { id: string; amount: number; participantId: string; displayName: string; placedAt: string; isAuto: boolean };
 
+export type CreateAuctionRequest = {
+  title: string;
+  description?: string;
+  category: AuctionCategory;
+  condition: ItemCondition;
+  startingPrice: number;
+  minIncrement: number;
+  durationMinutes: number;
+  antiSnipingWindowSeconds: number;
+  antiSnipingExtensionSeconds: number;
+  maxExtensions: number;
+};
+
 export type PlaceBidRequest = { amount: number; maxAmount?: number };
 
 /** `amount` é o que o participante deu; `currentAmount` é o valor do leilão agora, que um teto rival pode ter levado além disso. */
