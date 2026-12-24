@@ -9,7 +9,8 @@ const API = process.env.KANE_API ?? 'http://127.0.0.1:5200';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  // O pacote de UI (ligado por link) tem o próprio node_modules: sem isto o Radix usa um React diferente do app e quebra com hooks nulos.
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) }, dedupe: ['react', 'react-dom'] },
   server: { proxy: { '/api': API, '/health': API, '/hubs': { target: API, ws: true } } },
   test: { environment: 'jsdom', globals: true, setupFiles: ['./vitest.setup.ts'] },
 });
